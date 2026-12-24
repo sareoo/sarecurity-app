@@ -4,7 +4,7 @@
 
 <h1 align="center">Sarecurity</h1>
 
-<p align="center">A self-hosted cyber security news reader for teams, in the style of Feedly or Inoreader, with built-in AI analysis from the provider of your choice: OpenAI, Anthropic, Gemini, Azure, local models and more.</p>
+<p align="center">A self-hosted cyber security news reader for teams with built-in AI analysis from the provider of your choice, email alerts, Android companion app and more.</p>
 
 <p align="center">
   <a href="#install">Install</a> | <a href="#docker">Docker</a> | <a href="#sharing-with-your-team">Team setup</a> | <a href="#security">Security</a> | <a href="#android-app">Android app</a>
