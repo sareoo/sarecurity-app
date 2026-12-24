@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<automotiveApp>
+    <uses name="media" />
+    <!-- Lets Android Auto surface alert notifications (as messaging-style cards) in the car. -->
+    <uses name="notification" />
+</automotiveApp>

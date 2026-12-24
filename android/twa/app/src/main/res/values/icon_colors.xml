@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="icon_bg_light">#f6f7f9</color>
+    <color name="icon_bg_dark">#1b1e25</color>
+    <color name="icon_bg_brown">#2c211b</color>
+    <color name="icon_bg_midnight">#0e1630</color>
+    <color name="icon_bg_forest">#15221a</color>
+    <color name="icon_bg_ocean">#0f2634</color>
+    <color name="icon_bg_purple">#211a2e</color>
+    <color name="icon_bg_rose">#fdeff2</color>
+    <color name="icon_bg_sepia">#ece2ca</color>
+    <color name="icon_bg_terminal">#071007</color>
+    <color name="icon_bg_crimson">#24151a</color>
+    <color name="icon_bg_nord">#353c4a</color>
+    <color name="icon_bg_sage">#e9f0e0</color>
+    <color name="icon_bg_lavender">#f0e9ff</color>
+    <color name="icon_bg_sky">#e7f2fd</color>
+    <color name="icon_bg_solar">#fff5f0</color>
+    <color name="icon_bg_catalonian">#F8CE55</color>
+    <color name="icon_bg_falcon">#151517</color>
+    <color name="icon_bg_newblack">#151518</color>
+    <color name="icon_bg_amoled">#060606</color>
+    <color name="icon_bg_christmas">#0c231a</color>
+    <color name="icon_bg_birthday">#261844</color>
+    <color name="icon_bg_buzz">#202023</color>
+    <color name="icon_bg_england">#f5f7fa</color>
+</resources>

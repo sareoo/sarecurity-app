@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account security</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#15171c">
+  <link rel="icon" id="favicon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 7.5A2.5 2.5 0 0 1 6.5 5h16A2.5 2.5 0 0 1 25 7.5V24a3 3 0 0 0 3 3H7.5A3.5 3.5 0 0 1 4 23.5z' fill='%234f8cff'/><path d='M25 11h2.5A1.5 1.5 0 0 1 29 12.5V24a2 2 0 0 1-4 0z' fill='%232f6fe0'/><rect x='7.5' y='8.5' width='14' height='3' rx='1' fill='%23fff'/><rect x='7.5' y='14' width='6.5' height='6' rx='1' fill='%23fff'/><rect x='16' y='14' width='5.5' height='1.7' rx='.85' fill='%23fff'/><rect x='16' y='17.2' width='5.5' height='1.7' rx='.85' fill='%23fff'/><rect x='7.5' y='22.3' width='14' height='1.7' rx='.85' fill='%23fff'/></svg>">
+  <link rel="preload" href="/fonts/lexend-latin.woff2?v=20261223a" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/arvo-700-latin.woff2?v=20261223a" as="font" type="font/woff2" crossorigin>
+  <script src="auth-early.js?v=20261221a"></script>
+  <link rel="stylesheet" href="styles.css?v=20261223i">
+  <style>
+    body { overflow: auto; }
+    .acct { max-width: 760px; margin: 0 auto; padding: 22px 16px 60px; }
+    .acct-top { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .acct-top h1 { font-size: 20px; margin: 0; }
+    .acct-top .btn { margin-left: auto; }
+    .banner { border-radius: 10px; padding: 14px 16px; margin-bottom: 18px; border: 1px solid var(--border); background: var(--panel); line-height: 1.5; }
+    .banner b { display: block; font-size: 15px; margin-bottom: 2px; }
+    .banner b .ico { width: 15px; height: 15px; vertical-align: -2px; margin-right: 5px; }
+    .banner.warn { border-color: color-mix(in srgb, var(--warn) 70%, var(--border)); background: color-mix(in srgb, var(--warn) 10%, var(--panel)); }
+    .banner.req { border-color: color-mix(in srgb, var(--danger) 70%, var(--border)); background: color-mix(in srgb, var(--danger) 10%, var(--panel)); }
+    .banner.ok { border-color: color-mix(in srgb, var(--ok) 60%, var(--border)); }
+    .banner .row-start { margin-top: 10px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; }
+    .card h2 { font-size: 16px; margin: 0 0 4px; display: flex; align-items: center; gap: 8px; }
+    .card > p.lead { color: var(--muted); font-size: 13px; margin: 0 0 10px; line-height: 1.5; }
+    .pill { font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 600; border: 1px solid var(--border); color: var(--muted); }
+    .pill.on { color: var(--ok); border-color: var(--ok); }
+    .pill.off { color: var(--warn); border-color: var(--warn); }
+    .sub { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 12px; }
+    .sub h3 { font-size: 14px; margin: 0 0 6px; display: flex; align-items: center; gap: 8px; }
+    .sub p { color: var(--muted); font-size: 12.5px; margin: 4px 0 8px; line-height: 1.5; }
+    .qr-wrap { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; margin: 10px 0; }
+    .qr-wrap img { width: 180px; height: 180px; background: #fff; padding: 8px; border-radius: 10px; }
+    .secret { font-family: Consolas, monospace; font-size: 13px; background: var(--panel-2); border: 1px solid var(--border); padding: 6px 8px; border-radius: 6px; word-break: break-all; }
+    .pk-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; margin: 6px 0; background: var(--panel-2); font-size: 13px; }
+    .pk-row .meta { color: var(--muted); font-size: 12px; margin-left: auto; text-align: right; }
+    .inline-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .inline-row input { flex: 1; min-width: 160px; padding: 7px 10px; border-radius: 7px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+    .code-input { font-size: 22px !important; letter-spacing: 8px; text-align: center; font-family: Consolas, monospace !important; max-width: 200px; }
+    .codes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; font-family: Consolas, monospace; font-size: 16px; padding: 12px 16px; background: var(--panel-2); border-radius: 8px; margin: 10px 0; }
+    .msg { font-size: 13px; padding: 8px 10px; border-radius: 7px; margin: 8px 0 0; }
+    .msg.err { color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent); }
+    .msg.ok { color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, transparent); }
+    dialog { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); padding: 18px 20px; max-width: 440px; width: calc(100% - 32px); }
+    dialog::backdrop { background: rgba(0, 0, 0, .5); }
+    dialog h3 { margin: 0 0 8px; }
+    .pw-strength { display: block; min-height: 18px; margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+    .pw-strength b { font-weight: 700; }
+    .pw-strength.too-short b, .pw-strength.weak b { color: var(--danger); }
+    .pw-strength.fair b { color: var(--warn); }
+    .pw-strength.good b { color: color-mix(in srgb, var(--ok) 55%, var(--warn)); }
+    .pw-strength.strong b, .pw-strength.very-strong b { color: var(--ok); }
+    @media (max-width: 600px) {
+      .acct { padding: 18px 14px 52px; }
+      .acct-top { flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+      .acct-top h1 { font-size: 22px; }
+      .banner { font-size: 15px; padding: 15px 16px; }
+      .banner b { font-size: 16.5px; }
+      .card { padding: 18px 16px; margin-bottom: 14px; }
+      .card h2 { font-size: 18px; }
+      .card > p.lead { font-size: 14.5px; }
+      .pill { font-size: 12.5px; padding: 3px 9px; }
+      .sub { padding-top: 14px; margin-top: 14px; }
+      .sub h3 { font-size: 16px; }
+      .sub p { font-size: 14px; }
+      .qr-wrap img { width: 200px; height: 200px; }
+      .secret { font-size: 14px; padding: 8px 10px; }
+      .pk-row { font-size: 14.5px; flex-wrap: wrap; padding: 10px 12px; }
+      .pk-row .meta { font-size: 13px; }
+      .inline-row input { font-size: 16px; padding: 10px 12px; border-radius: 9px; }
+      .code-input { font-size: 26px !important; letter-spacing: 9px; max-width: 230px; }
+      .codes { font-size: 17px; padding: 14px 16px; }
+      .msg { font-size: 14.5px; padding: 10px 12px; border-radius: 9px; }
+      dialog { padding: 20px 18px; }
+      dialog h3 { font-size: 19px; }
+      .pw-strength { font-size: 13.5px; min-height: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="16" r="3.5"/><path d="M10.5 13.5L20 4M16 8l3 3M18.5 5.5l2 2"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3z"/><path d="M9 8h6M9 11.5h6M9 15h4"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4.3"/><circle cx="12" cy="17.2" r=".7" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  </svg>
+  <main class="acct">
+    <div class="acct-top">
+      <h1><svg class="ico"><use href="#i-shield"></use></svg> Account security</h1>
+      <a class="btn" id="backBtn" href="/"><svg class="ico"><use href="#i-arrow-left"></use></svg> Back to the app</a>
+    </div>
+    <div id="banner" class="banner hidden"></div>
+
+    <section class="card">
+      <h2>Profile</h2>
+      <p class="lead" id="whoami"></p>
+      <div class="grid2">
+        <label>Display name<input id="name" maxlength="60" autocomplete="name"></label>
+        <label>Username (for password sign-in)<input id="username" maxlength="32" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="e.g. alex.smith"></label>
+      </div>
+      <div class="row-end"><button class="btn" id="saveProfile">Save profile</button></div>
+      <div class="msg hidden" id="profileMsg"></div>
+    </section>
+
+    <section class="card" id="pwCard">
+      <h2>Password <span class="pill" id="pwPill"></span></h2>
+      <p class="lead" id="pwLead"></p>
+      <form id="pwForm" autocomplete="on">
+        <input type="text" id="pwUser" autocomplete="username" hidden>
+        <label id="curRow">Current password<input id="curPw" type="password" autocomplete="current-password"></label>
+        <div class="grid2">
+          <label>New password<input id="newPw" type="password" autocomplete="new-password" minlength="12" required>
+            <span class="pw-strength" id="pwStrength" aria-live="polite"></span></label>
+          <label>Confirm new password<input id="newPw2" type="password" autocomplete="new-password" required></label>
+        </div>
+        <p class="hint">At least 12 characters. A few unrelated words (e.g. <i>violet tractor lemon sky</i>) are strong and easy to remember. Changing it signs you out everywhere else.</p>
+        <div class="row-end"><button class="btn primary" type="submit" id="pwBtn">Save password</button></div>
+        <div class="msg hidden" id="pwMsg"></div>
+      </form>
+    </section>
+
+    <section class="card" id="mfaCard">
+      <h2>Two-factor authentication <span class="pill" id="mfaPill"></span></h2>
+      <p class="lead"><b>Strongly recommended.</b> A second factor stops anyone who learns or guesses your password from getting in. Set up at least one, ideally both.</p>
+
+      <div class="sub" id="totpBox">
+        <h3><svg class="ico"><use href="#i-phone"></use></svg> Authenticator app <span class="pill" id="totpPill"></span></h3>
+        <p>Microsoft Authenticator, Google Authenticator, Authy, 1Password, Bitwarden and similar apps work. You scan a QR code once, then enter the 6-digit code it shows when you sign in.</p>
+        <div id="totpOff">
+          <button class="btn primary" id="totpStart">Set up authenticator app</button>
+        </div>
+        <div id="totpSetup" class="hidden">
+          <div class="qr-wrap">
+            <img id="qr" alt="QR code for your authenticator app">
+            <div style="flex:1;min-width:220px">
+              <p>1. In your authenticator app, add an account and <b>scan this QR code</b>.</p>
+              <p>Can't scan it? Enter this key manually (time-based):</p>
+              <div class="secret" id="secret"></div>
+              <p style="margin-top:12px">2. Enter the 6-digit code the app now shows:</p>
+              <div class="inline-row"><input id="totpCode" class="code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><button class="btn primary" id="totpEnable">Turn on</button></div>
+            </div>
+          </div>
+        </div>
+        <div id="totpOn" class="hidden"><button class="btn danger" id="totpDisable">Turn off authenticator app</button></div>
+        <div class="msg hidden" id="totpMsg"></div>
+      </div>
+
+      <div class="sub" id="pkBox">
+        <h3><svg class="ico"><use href="#i-key"></use></svg> Passkeys <span class="pill" id="pkPill"></span></h3>
+        <p>Sign in with Windows Hello, Touch ID / Face ID, your phone, or a security key. Nothing to type, and it can't be phished.</p>
+        <div id="pkList"></div>
+        <div class="inline-row" id="pkAddRow">
+          <input id="pkName" maxlength="60" placeholder="Name this passkey, e.g. Work laptop">
+          <button class="btn primary" id="pkAdd">Add a passkey</button>
+        </div>
+        <p id="pkUnsupported" class="hidden"></p>
+        <div class="msg hidden" id="pkMsg"></div>
+      </div>
+
+      <div class="sub" id="rcBox">
+        <h3><svg class="ico"><use href="#i-receipt"></use></svg> Recovery codes</h3>
+        <p id="rcText"></p>
+        <button class="btn" id="rcNew">Generate new recovery codes</button>
+        <div class="msg hidden" id="rcMsg"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>This session</h2>
+      <p class="lead" id="sessionInfo"></p>
+      <button class="btn" id="signOut">Sign out</button>
+    </section>
+  </main>
+
+  <dialog id="confirmDlg">
+    <form method="dialog" id="confirmForm">
+      <h3>Confirm it's you</h3>
+      <p class="muted small" id="confirmText"></p>
+      <label id="confirmLabel"><span></span><input id="confirmInput" autocomplete="current-password"></label>
+      <div class="row-end"><button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn primary" value="ok" id="confirmOk">Confirm</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="codesDlg">
+    <h3>Save your recovery codes</h3>
+    <p class="muted small">If you lose your phone or passkey, each of these codes lets you sign in once. Store them somewhere safe, such as your password manager. <b>They won't be shown again.</b></p>
+    <div class="codes" id="codesList"></div>
+    <div class="row-between">
+      <span><button class="btn small" id="codesCopy">Copy</button> <button class="btn small" id="codesDownload">Download</button></span>
+      <button class="btn primary" id="codesDone">I've saved them</button>
+    </div>
+  </dialog>
+
+  <script src="webauthn.js?v=20261223a"></script>
+  <script src="account.js?v=20261220h"></script>
+</body>
+</html>

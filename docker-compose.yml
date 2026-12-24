@@ -1,0 +1,35 @@
+name: sarecurity
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sarecurity:local
+    container_name: sarecurity
+    restart: unless-stopped
+    init: true
+    ports:
+      # Bound to localhost by default; put a reverse proxy in front, or change to 0.0.0.0:5000:3000.
+      - "127.0.0.1:${APP_PORT:-5000}:3000"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      DATA_DIR: /app/data
+      # Defaults to "true" for use behind a reverse proxy. Set TRUST_PROXY= (empty) in .env to disable.
+      TRUST_PROXY: "${TRUST_PROXY-true}"
+      # Optional extra HTTP Basic password in front of everything:
+      # APP_USER: admin
+      # APP_PASSWORD: change-me
+      # Optional NVD API key for the CVE tracker:
+      # NVD_API_KEY: ""
+      # Optional TLS termination inside the container (uncomment and mount the files below):
+      # TLS_CERT: /run/secrets/tls.crt
+      # TLS_KEY: /run/secrets/tls.key
+    volumes:
+      # All settings, workspaces, branding and backups live here. Must be writable by UID/GID 1000.
+      - ./data:/app/data
+      # For TLS termination inside the container:
+      # - ./certs/fullchain.pem:/run/secrets/tls.crt:ro
+      # - ./certs/privkey.pem:/run/secrets/tls.key:ro

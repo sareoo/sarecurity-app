@@ -1,0 +1,26 @@
+# Dependencies and runtime data are never baked into the image
+node_modules
+data
+android
+transfer.txt
+
+# Git and OS noise
+.git
+.gitattributes
+.gitignore
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+
+# Local environment and certificates
+.env
+.env.*
+*.pem
+*.key
+
+# Project docs and host installers
+AGENTS.md
+HANDOFF.md
+install.ps1
+install.sh

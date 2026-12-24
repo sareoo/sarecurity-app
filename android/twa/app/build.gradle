@@ -1,0 +1,50 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'uk.sarecurity.feed'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'uk.sarecurity.feed'
+        minSdk 26
+        targetSdk 35
+        versionCode 30
+        versionName '1.8.12'
+    }
+
+    signingConfigs {
+        release {
+            def keystoreDir = rootProject.file('../keystore')
+            def passwordFile = new File(keystoreDir, 'keystore-password.txt')
+            storeFile new File(keystoreDir, 'sarecurity-release.jks')
+            storePassword System.getenv('SARECURITY_KEYSTORE_PASSWORD') ?: passwordFile.text.trim()
+            keyAlias System.getenv('SARECURITY_KEY_ALIAS') ?: 'sarecurity'
+            keyPassword System.getenv('SARECURITY_KEY_PASSWORD') ?: passwordFile.text.trim()
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+    implementation 'androidx.core:core:1.13.0'
+    implementation 'androidx.media3:media3-exoplayer:1.7.1'
+    implementation 'androidx.media3:media3-session:1.7.1'
+    implementation 'com.google.mlkit:genai-prompt:1.0.0'
+    implementation 'androidx.credentials:credentials:1.6.0'
+    implementation 'androidx.credentials:credentials-play-services-auth:1.6.0'
+}

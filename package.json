@@ -1,0 +1,27 @@
+{
+  "name": "sarecurity",
+  "version": "1.4.0",
+  "description": "Self-hosted cyber security news reader for teams: per-person feeds and alerts, email sign-in, and AI analysis from any provider",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "auth-off": "node scripts/auth-off.js"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
+    "@mozilla/readability": "^0.6.0",
+    "@simplewebauthn/server": "^14.2.1",
+    "express": "^4.22.3",
+    "jsdom": "^31.3.0",
+    "nodemailer": "^10.6.7",
+    "qrcode": "^1.5.4",
+    "rss-parser": "^3.13.0",
+    "sanitize-html": "^2.19.0",
+    "web-push": "^4.0.0",
+    "xml2js": "^0.6.2"
+  }
+}

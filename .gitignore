@@ -1,0 +1,37 @@
+# Dependencies (reinstalled by install.ps1 / install.sh / npm ci)
+node_modules/
+
+# Runtime data: feeds, articles, settings, API keys, SMTP password, sessions, branding, backups
+data/
+.env
+.env.*
+*.log
+npm-debug.log*
+
+# Secrets and signing material
+*.pem
+*.key
+*.jks
+*.keystore
+*.p12
+*.pfx
+android/keystore/
+android/twa/local.properties
+android/twa/**/keystore-password.txt
+transfer.txt
+
+# Android build output
+android/twa/.gradle/
+android/twa/build/
+android/twa/app/build/
+android/**/build/
+android/*.apk
+*.apk
+
+# Local-only operational docs
+AGENTS.md
+HANDOFF.md
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

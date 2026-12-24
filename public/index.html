@@ -1,0 +1,1252 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sarecurity</title>
+  <link rel="manifest" id="manifestLink" href="/manifest.webmanifest?icon=classic&amp;v=20261223j">
+  <meta name="theme-color" content="#15171c">
+  <link rel="icon" id="favicon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 7.5A2.5 2.5 0 0 1 6.5 5h16A2.5 2.5 0 0 1 25 7.5V24a3 3 0 0 0 3 3H7.5A3.5 3.5 0 0 1 4 23.5z' fill='%234f8cff'/><path d='M25 11h2.5A1.5 1.5 0 0 1 29 12.5V24a2 2 0 0 1-4 0z' fill='%232f6fe0'/><rect x='7.5' y='8.5' width='14' height='3' rx='1' fill='%23fff'/><rect x='7.5' y='14' width='6.5' height='6' rx='1' fill='%23fff'/><rect x='16' y='14' width='5.5' height='1.7' rx='.85' fill='%23fff'/><rect x='16' y='17.2' width='5.5' height='1.7' rx='.85' fill='%23fff'/><rect x='7.5' y='22.3' width='14' height='1.7' rx='.85' fill='%23fff'/></svg>">
+  <link rel="preload" href="/fonts/lexend-latin.woff2?v=20261223a" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/arvo-700-latin.woff2?v=20261223a" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="app.js?v=20261223ce" as="script">
+  <script src="early.js?v=20261223s"></script>
+  <link rel="stylesheet" href="styles.css?v=20261223m">
+  <link rel="stylesheet" href="features.css?v=20261223as">
+  <link rel="stylesheet" href="custom.css" id="customCss">
+</head>
+<body>
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.5 15.5L20 20"/></symbol>
+    <symbol id="i-rss" viewBox="0 0 24 24"><circle cx="6" cy="18" r="1.5" fill="currentColor" stroke="none"/><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.2L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.2L20 15.5"/><path d="M20 20v-4.5h-4.5"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 3.5c.7 4.3 2.2 5.8 6.5 6.5-4.3.7-5.8 2.2-6.5 6.5-.7-4.3-2.2-5.8-6.5-6.5 4.3-.7 5.8-2.2 6.5-6.5z"/><path d="M18 14.5c.3 1.8.8 2.3 2.6 2.6-1.8.3-2.3.8-2.6 2.6-.3-1.8-.8-2.3-2.6-2.6 1.8-.3 2.3-.8 2.6-2.6z"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h6M14 7h6M4 12h11M19 12h1M4 17h3M11 17h9"/><circle cx="12" cy="7" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4.3"/><circle cx="12" cy="17.2" r=".7" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4.2c1.4 1.5 3.3 2.3 5.5 2.3s4.1-.8 5.5-2.3v-4.2"/><path d="M21.5 9.5V15"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9 4.5v15"/><path d="M15.5 9l-3 3 3 3"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.5 6h11.5M8.5 12h11.5M8.5 18h11.5"/><circle cx="4.5" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="11" width="3" height="6" rx=".8"/><rect x="12" y="7.5" width="3" height="9.5" rx=".8"/><rect x="17" y="13.5" width="3" height="3.5" rx=".8"/></symbol>
+    <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="15" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="9" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="9" cy="18" r="1.4" fill="currentColor" stroke="none"/><circle cx="15" cy="18" r="1.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/></symbol>
+    <symbol id="i-newspaper" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M7 9h10M7 12.5h10M7 16h6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/></symbol>
+    <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.8l5.9-.8z"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 4.5h11a1 1 0 0 1 1 1V20l-6.5-4-6.5 4V5.5a1 1 0 0 1 1-1z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-folder-plus" viewBox="0 0 24 24"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M12 10.5v5.5M9.2 13.2h5.6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8 18.5z"/><path d="M14.5 6l3 3"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l1 12.2a1.5 1.5 0 0 0 1.5 1.3h6a1.5 1.5 0 0 0 1.5-1.3L17.5 7"/><path d="M10 10.5v6M14 10.5v6"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 20V4.5"/><path d="M5.5 5h11.5l-2 3.5 2 3.5H5.5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M4 4l16 16"/><path d="M9.9 5.9A9.8 9.8 0 0 1 12 5.8c6 0 9.5 6.2 9.5 6.2a16.7 16.7 0 0 1-3 3.8M6.3 7.7A16.6 16.6 0 0 0 2.5 12S6 18.2 12 18.2c1.5 0 2.9-.4 4.1-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 19a2.2 2.2 0 0 0 4 0"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 5h16a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-8l-5 3.5V16H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M7.5 9h9M7.5 12.2h6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5S9.6 5.9 12 3.5z"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.8a7.5 7.5 0 0 1 0 10.4"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M14 3.5V8h4M8.5 12h7M8.5 15.5h7"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3z"/><path d="M9 8h6M9 11.5h6M9 15h4"/></symbol>
+    <symbol id="i-books" viewBox="0 0 24 24"><rect x="4" y="4" width="4.5" height="16" rx="1"/><rect x="10" y="4" width="4.5" height="16" rx="1"/><path d="M16 5l3.5-1 2.5 14.5-3.5 1z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 4.8l11.5 7.2-11.5 7.2z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="16" r="3.5"/><path d="M10.5 13.5L20 4M16 8l3 3M18.5 5.5l2 2"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M6 9.2h1M9.2 9.2h1M12.4 9.2h1M15.6 9.2h1M18 9.2h.1M6 12.4h1M9.2 12.4h1M12.4 12.4h1M15.6 12.4h1M18 12.4h.1M7.5 15.5h9"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+    <symbol id="i-phone-off" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3M4 4l16 16"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4.5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h4"/><path d="M15 8l4 4-4 4M19 12H9"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c0-3 2.5-5.2 5.5-5.2s5.5 2.2 5.5 5.2"/><path d="M15 5.2a3.2 3.2 0 0 1 0 6.1M16.5 14.7c2.4.5 4 2.5 4 4.8"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V5a1.5 1.5 0 0 1 1.5-1.5h7.2l8.3 8.3a1.5 1.5 0 0 1 0 2.1l-6.6 6.6a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8" cy="8" r="1.3" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-bug" viewBox="0 0 24 24"><rect x="7" y="7.5" width="10" height="12.5" rx="5"/><path d="M12 7.5v12.5M9 6.6L7.5 4M15 6.6L16.5 4M7 11.5H3.5M20.5 11.5H17M7.2 16H4.2M19.8 16H16.8"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M8.5 15.5a5 5 0 0 1 7 0"/><path d="M5 12a10 10 0 0 1 5-2.7"/><path d="M19 12a10 10 0 0 0-6.3-3.8"/><path d="M2 8.8a15 15 0 0 1 5.2-3.3"/><path d="M22 8.8a15 15 0 0 0-9.7-4.6"/><circle cx="12" cy="19" r=".8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+  <header class="topbar">
+    <button id="menuBtn" class="icon-btn only-mobile" title="Menu" aria-label="Menu"><svg class="ico"><use href="#i-menu"></use></svg></button>
+    <div class="brand">
+      <img id="brandLogo" class="brand-logo hidden" alt="">
+      <svg id="brandDefault" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h16A2.5 2.5 0 0 1 25 7.5V24a3 3 0 0 0 3 3H7.5A3.5 3.5 0 0 1 4 23.5z" fill="currentColor"/><path d="M25 11h2.5A1.5 1.5 0 0 1 29 12.5V24a2 2 0 0 1-4 0z" fill="currentColor" opacity=".55"/><rect x="7.5" y="8.5" width="14" height="3" rx="1" fill="var(--accent-text)"/><rect x="7.5" y="14" width="6.5" height="6" rx="1" fill="var(--accent-text)" opacity=".9"/><rect x="16" y="14" width="5.5" height="1.7" rx=".85" fill="var(--accent-text)" opacity=".9"/><rect x="16" y="17.2" width="5.5" height="1.7" rx=".85" fill="var(--accent-text)" opacity=".9"/><rect x="7.5" y="22.3" width="14" height="1.7" rx=".85" fill="var(--accent-text)" opacity=".9"/></svg>
+      <svg id="brandDefaultCatalonian" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect x="20.5" y="9.5" width="7" height="16.5" rx="2.2" fill="var(--panel-2)" stroke="currentColor" stroke-width="1.1"/><rect x="3.5" y="4.5" width="22" height="23.5" rx="2.6" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/><g transform="translate(-2.86 -0.86) scale(0.34)"><g transform="translate(22 22) scale(2)"><g fill="currentColor"><path d="M16 2.5 18.4 12v11h-4.8V12z"/><path d="M10.2 7l1.9 9v7H8.3v-7z"/><path d="M21.8 7l1.9 9v7h-3.8v-7z"/><path d="M6.2 12l1.5 6v5H4.7v-5z"/><path d="M25.8 12l1.5 6v5h-3v-5z"/><rect x="3.8" y="23" width="24.4" height="4.6" rx="1"/></g><g fill="var(--accent-text)"><path d="M13.8 27.6v-2.7a2.2 2.2 0 0 1 4.4 0v2.7z"/><path d="M7.6 27.6v-2a1.5 1.5 0 0 1 3 0v2z"/><path d="M21.4 27.6v-2a1.5 1.5 0 0 1 3 0v2z"/></g><path d="M16 0v4M14.2 1.8h3.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"/></g></g></svg>
+      <svg id="brandDefaultEngland" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect x="20.5" y="9.5" width="7" height="16.5" rx="2.2" fill="var(--sel)" stroke="currentColor" stroke-width="1.1"/><rect x="3.5" y="4.5" width="22" height="23.5" rx="2.6" fill="var(--bg)" stroke="currentColor" stroke-width="1.2"/><rect x="7.5" y="8.5" width="14" height="3" rx="1" fill="currentColor"/><rect x="9.1" y="12.9" width="2.8" height="8" fill="currentColor"/><rect x="6.5" y="15.5" width="8" height="2.8" fill="currentColor"/><rect x="16" y="14" width="5.5" height="1.7" rx=".85" fill="currentColor"/><rect x="16" y="17.2" width="5.5" height="1.7" rx=".85" fill="currentColor"/><rect x="7.5" y="22.3" width="14" height="1.7" rx=".85" fill="currentColor"/></svg>
+      <span id="brandName" class="app-name">Sarecurity</span>
+      <script src="brand-early.js?v=20261221a"></script>
+    </div>
+    <div class="search">
+      <input id="searchInput" type="search" placeholder="Search articles, notes, tags or new RSS feeds…  ( / )" autocomplete="off">
+    </div>
+    <div class="actions">
+      <button id="paletteBtn" class="icon-btn" title="Command palette (Ctrl+K)" aria-label="Command palette"><svg class="ico"><use href="#i-search"></use></svg></button>
+      <button id="refreshBtn" class="btn" title="Refresh all feeds (r)"><svg class="ico"><use href="#i-refresh"></use></svg><span class="lbl">Refresh</span></button>
+      <button id="briefingBtn" class="btn" title="Generate AI briefing"><svg class="ico"><use href="#i-sparkle"></use></svg><span class="lbl">AI Briefing</span></button>
+      <button id="addBtn" class="btn primary" title="Add feed, search, page or social account"><svg class="ico"><use href="#i-plus"></use></svg><span class="lbl">Add</span></button>
+      <button id="settingsBtn" class="icon-btn" title="Settings" aria-label="Settings"><svg class="ico"><use href="#i-settings"></use></svg></button>
+      <div class="pop-wrap hidden" id="userWrap">
+        <button id="userBtn" class="user-btn" title="Your profile" aria-label="Your profile"></button>
+        <div id="userMenu" class="popover hidden">
+          <div class="user-card"><b id="userName"></b><span id="userEmail" class="muted small"></span><span id="userRole" class="badge"></span></div>
+          <div class="muted small" id="userSession"></div>
+          <div class="sep"></div>
+          <button type="button" class="opt user-theme-toggle" id="userThemeToggle" aria-expanded="false" aria-controls="themeMenu"><svg class="ico"><use href="#i-theme"></use></svg><span>Theme</span><span class="ut-right"><span id="userThemeNow" class="muted small"></span><svg class="ico ut-chev"><use href="#i-chevron-down"></use></svg></span></button>
+          <div id="themeMenu" class="hidden"></div>
+          <div class="sep"></div>
+          <div class="mfa-warn hidden" id="mfaWarn"><svg class="ico"><use href="#i-warning"></use></svg> Two-factor authentication is off. <b>Strongly recommended:</b> add an authenticator app or passkey.</div>
+          <a class="opt" href="/account" id="securityLink"><svg class="ico"><use href="#i-shield"></use></svg> Account security</a>
+          <button class="opt" id="shortcutsBtn"><svg class="ico"><use href="#i-keyboard"></use></svg> Keyboard shortcuts</button>
+          <button class="opt" id="tourBtn"><svg class="ico"><use href="#i-cap"></use></svg> Show the tutorial</button>
+          <button class="opt hidden" id="androidIntroBtn"><svg class="ico"><use href="#i-phone"></use></svg> Android extras</button>
+          <button class="opt" id="editNameBtn"><svg class="ico"><use href="#i-edit"></use></svg> Change display name</button>
+          <button class="opt" id="teamBtn" data-admin-only><svg class="ico"><use href="#i-users"></use></svg> Authentication…</button>
+          <button class="opt danger" id="signOutBtn"><svg class="ico"><use href="#i-logout"></use></svg> Sign out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="offlineBar" class="offline-bar hidden" role="status" aria-live="polite">
+    <svg class="ico" aria-hidden="true"><use href="#i-wifi-off"></use></svg>
+    <span class="offline-text"><span id="offlineTextFull" class="offline-full">Offline — showing articles saved on this device.</span><span id="offlineTextShort" class="offline-short">Offline — saved articles</span></span>
+    <button type="button" class="btn small" id="offlineRetry">Try again</button>
+  </div>
+
+  <div class="layout" id="layout">
+    <aside id="sidebar"></aside>
+    <section id="listPane">
+      <div class="list-head">
+        <div class="list-title">
+          <button id="collapseBtn" class="icon-btn small-ico only-desktop" title="Hide / show sidebar ( [ )"><svg class="ico"><use href="#i-panel"></use></svg></button>
+          <h2 id="viewTitle">All articles</h2>
+          <span id="viewCount" class="muted"></span>
+          <div class="pop-wrap right">
+            <button id="viewOptBtn" class="icon-btn small-ico" title="View options"><svg class="ico"><use href="#i-sliders"></use></svg></button>
+            <div id="viewOptMenu" class="popover hidden">
+              <div class="pop-label">View</div>
+              <div class="seg full" id="viewModeSeg">
+                <button data-mode="list"><svg class="ico"><use href="#i-list"></use></svg> List</button><button data-mode="cards"><svg class="ico"><use href="#i-grid"></use></svg> Cards</button>
+              </div>
+              <div class="pop-label">Sort</div>
+              <div class="seg full" id="sortSeg">
+                <button data-sort="newest">Newest</button><button data-sort="oldest">Oldest</button><button data-sort="priority" title="Severity, alerts and stars first">Priority</button>
+              </div>
+              <div class="pop-label">Density</div>
+              <div class="seg full" id="densitySeg">
+                <button data-density="comfortable">Comfortable</button><button data-density="compact">Compact</button><button data-density="titles">Titles only</button>
+              </div>
+              <label class="check"><input type="checkbox" id="thumbToggle"> Show thumbnails</label>
+              <button class="btn small full" id="resetLayoutBtn">Reset pane sizes</button>
+            </div>
+          </div>
+        </div>
+        <div class="list-tools" id="listTools">
+          <label class="selall" title="Select all visible"><input type="checkbox" id="selectAll"></label>
+          <div class="seg" id="filterSeg">
+            <button data-filter="unread" class="on">Unread</button>
+            <button data-filter="all">All</button>
+          </div>
+          <button id="saveSearchBtn" class="btn small" title="Save this search, filter, tag or feed as a smart sidebar view"><svg class="ico"><use href="#i-bookmark"></use></svg><span class="lbl">Save search</span></button>
+          <button id="markAllBtn" class="btn small" title="Mark all in view as read"><svg class="ico"><use href="#i-check"></use></svg> Mark read</button>
+        </div>
+        <div class="bulk-bar hidden" id="bulkBar">
+          <span id="bulkCount"></span>
+          <button class="btn small" data-bulk="read" title="Mark read"><svg class="ico"><use href="#i-check"></use></svg></button>
+          <button class="btn small" data-bulk="unread" title="Mark unread"><svg class="ico"><use href="#i-circle"></use></svg></button>
+          <button class="btn small" data-bulk="star" title="Star"><svg class="ico"><use href="#i-star"></use></svg></button>
+          <button class="btn small" data-bulk="later" title="Read later"><svg class="ico"><use href="#i-bookmark"></use></svg></button>
+          <button class="btn small" data-bulk="tag" title="Add tag"><svg class="ico"><use href="#i-tag"></use></svg></button>
+          <button class="btn small" data-bulk="hide" title="Hide (filter out)"><svg class="ico"><use href="#i-eye-off"></use></svg></button>
+          <button class="btn small danger hidden" id="bulkDeleteBtn" data-bulk="delete" title="Delete selected saved pages"><svg class="ico"><use href="#i-trash"></use></svg></button>
+          <button class="btn small primary" data-bulk="report" title="AI report from selected"><svg class="ico"><use href="#i-sparkle"></use></svg> Report</button>
+          <button class="icon-btn small-ico" data-bulk="clear" title="Clear selection"><svg class="ico"><use href="#i-close"></use></svg></button>
+        </div>
+      </div>
+      <div class="cve-tools hidden" id="cveTools">
+        <select id="cveSev" aria-label="Filter by severity" title="Severity">
+          <option value="">All severities</option>
+          <option value="Critical">Critical</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+          <option value="Unknown">Unrated</option>
+        </select>
+        <select id="cveSort" aria-label="Sort CVEs" title="Sort">
+          <option value="newest">Newest</option>
+          <option value="kev">Exploited first</option>
+          <option value="severity">Severity</option>
+          <option value="oldest">Oldest</option>
+        </select>
+        <label class="check cve-chk" title="Only CISA Known Exploited Vulnerabilities"><input type="checkbox" id="cveKev"> KEV only</label>
+        <label class="check cve-chk" title="Only KEVs with known ransomware campaign use"><input type="checkbox" id="cveRansom"> Ransomware</label>
+        <button type="button" class="btn small" id="cveRefreshBtn" title="Fetch the latest CVEs from NVD and CISA KEV"><svg class="ico"><use href="#i-refresh"></use></svg><span class="lbl">Refresh</span></button>
+        <button type="button" class="btn small primary" id="cveDashBtn" title="Open the CVE dashboard"><svg class="ico"><use href="#i-shield"></use></svg><span class="lbl">CVE dashboard</span></button>
+        <div class="cve-active" id="cveActive"></div>
+      </div>
+      <div id="articleList" tabindex="-1"></div>
+    </section>
+    <main id="readerPane">
+      <div class="empty-reader">
+        <div class="big"><svg viewBox="0 0 32 32" width="56" height="56" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h16A2.5 2.5 0 0 1 25 7.5V24a3 3 0 0 0 3 3H7.5A3.5 3.5 0 0 1 4 23.5z" fill="currentColor"/><path d="M25 11h2.5A1.5 1.5 0 0 1 29 12.5V24a2 2 0 0 1-4 0z" fill="currentColor" opacity=".55"/><rect x="7.5" y="8.5" width="14" height="3" rx="1" fill="var(--accent-text)"/><rect x="7.5" y="14" width="6.5" height="6" rx="1" fill="var(--accent-text)" opacity=".9"/><rect x="16" y="14" width="5.5" height="1.7" rx=".85" fill="var(--accent-text)" opacity=".9"/><rect x="16" y="17.2" width="5.5" height="1.7" rx=".85" fill="var(--accent-text)" opacity=".9"/><rect x="7.5" y="22.3" width="14" height="1.7" rx=".85" fill="var(--accent-text)" opacity=".9"/></svg></div>
+        <p>Select an article to read it.</p>
+        <p class="muted small">Shortcuts: <kbd>j</kbd>/<kbd>k</kbd> next/prev · <kbd>s</kbd> star · <kbd>l</kbd> read later · <kbd>m</kbd> read/unread · <kbd>x</kbd> select · <kbd>f</kbd> full article · <kbd>v</kbd> open original · <kbd>a</kbd> AI analyse · <kbd>r</kbd> refresh · <kbd>[</kbd> toggle sidebar · <kbd>Ctrl</kbd>+<kbd>K</kbd> command palette</p>
+        <p class="muted small"><button type="button" class="shortcuts-link" id="emptyShortcutsBtn">View all keyboard shortcuts</button> (or press <kbd>Ctrl</kbd>+<kbd>/</kbd>)</p>
+        <p class="muted small">Drag the pane edges to resize them.</p>
+      </div>
+    </main>
+    <div id="cardsBackdrop" title="Click to close the article"></div>
+    <div class="splitter" id="split1" title="Drag to resize · double-click to reset"></div>
+    <div class="splitter" id="split2" title="Drag to resize · double-click to reset"></div>
+  </div>
+
+  <!-- Pull-to-refresh indicator (touch, mobile) -->
+  <div id="ptr" class="ptr" aria-hidden="true">
+    <span class="ptr-ico"><svg class="ico"><use href="#i-refresh"></use></svg></span>
+    <span id="ptrLabel">Pull to refresh</span>
+  </div>
+
+  <!-- Add modal -->
+  <div id="addModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+    <div class="modal-card">
+      <div class="modal-head"><h3 id="addTitle">Add source</h3><button class="icon-btn close" aria-label="Close"><svg class="ico"><use href="#i-close"></use></svg></button></div>
+      <div class="tabs" data-tabs="add">
+        <button data-tab="rss" class="on">RSS / Website</button>
+        <button data-tab="builder">Web feed builder</button>
+        <button data-tab="bulk">Bulk URLs</button>
+        <button data-tab="search">News search</button>
+        <button data-tab="social">Social &amp; video</button>
+        <button data-tab="monitor">Monitor page</button>
+        <button data-tab="save">Save page</button>
+        <button data-tab="catalog">Catalogue</button>
+        <button data-tab="opml">OPML</button>
+      </div>
+      <div class="modal-body">
+        <form data-pane="rss" id="addRssForm" class="pane on">
+          <label>Feed or website URL<input name="url" type="url" required placeholder="https://example.com/feed/"></label>
+          <p class="hint">Paste an RSS/Atom URL or a normal web page; the feed is found automatically. No feed? <button type="button" class="link-btn" id="toBuilder">Build a web feed from elements on the page</button>.</p>
+          <div class="grid2">
+            <label>Title (optional)<input name="title" placeholder="Use the feed's own title"></label>
+            <label>Folder<input name="category" list="catList" placeholder="Uncategorized"></label>
+          </div>
+          <details><summary>Password-protected feed</summary>
+            <div class="grid2">
+              <label>Username<input name="authUser" autocomplete="off"></label>
+              <label>Password<input name="authPass" type="password" autocomplete="new-password"></label>
+            </div>
+            <p class="hint">Sent with HTTP Basic authentication. Stored on the server only.</p>
+          </details>
+          <div class="row-end"><button class="btn primary" type="submit">Add feed</button></div>
+        </form>
+        <form data-pane="builder" id="addBuilderForm" class="pane">
+          <label>Page URL<input name="url" id="builderUrl" type="url" required placeholder="https://example.com/news"></label>
+          <p class="hint">For sites without RSS. Load the page, then click the element that repeats for each item in the preview - an article card, list row or headline. Repeating siblings are selected automatically, and you can preview the resulting feed before saving it.</p>
+          <div class="row-start wrap builder-loadrow">
+            <button class="btn" type="button" id="builderLoad"><svg class="ico"><use href="#i-refresh"></use></svg> Load page</button>
+            <span class="muted small" id="builderStatus" role="status"></span>
+          </div>
+          <details class="builder-auth"><summary>Page requires login</summary>
+            <div class="grid2">
+              <label>Username<input name="authUser" autocomplete="off"></label>
+              <label>Password<input name="authPass" type="password" autocomplete="new-password"></label>
+            </div>
+            <p class="hint">Sent with HTTP Basic authentication. Stored on the server only.</p>
+          </details>
+          <div class="grid2 builder-meta">
+            <label>Feed title (optional)<input name="title" id="builderTitle" placeholder="Use the page title" maxlength="200"></label>
+            <label>Folder<input name="category" list="catList" value="Web feeds" maxlength="100"></label>
+          </div>
+          <div id="builderStage" class="builder-stage hidden">
+            <div class="row-between builder-bar">
+              <div class="builder-modes" role="group" aria-label="What to create">
+                <button type="button" class="btn small on" id="builderModeItems" data-bmode="items" aria-pressed="true">Feed items</button>
+                <button type="button" class="btn small" id="builderModeChanges" data-bmode="changes" aria-pressed="false">Area changes</button>
+              </div>
+              <span class="muted small" id="builderModeHint">Click a repeating element - such as an article card or list row - in the page preview.</span>
+            </div>
+            <div class="builder-split">
+              <div class="builder-pane">
+                <div class="builder-pane-head"><b>Page preview</b><span class="muted small" id="builderPageInfo"></span></div>
+                <div id="builderFrame" class="builder-page" role="group" aria-label="Website preview - click an element to select it"></div>
+              </div>
+              <div class="builder-pane">
+                <div class="builder-pane-head"><b>Feed preview</b><span class="muted small" id="builderPreviewInfo"></span></div>
+                <div id="builderPreview" class="builder-preview"><p class="muted small">Click an element in the page preview to see the feed it would create.</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="row-end"><button class="btn primary" type="submit" id="builderSubmit" disabled>Create web feed</button></div>
+        </form>
+        <form data-pane="bulk" id="bulkForm" class="pane">
+          <label>Upload a URL list (optional)<input type="file" name="file" id="bulkFile" accept=".txt,.csv,.list,.opml,.xml,text/plain,text/csv,text/xml"></label>
+          <p class="hint">TXT or CSV with feed URLs, or an OPML file. URLs are read into the box below so you can check them before adding.</p>
+          <label>RSS feed URLs<textarea name="urls" id="bulkUrls" rows="7" placeholder="https://example.com/feed/&#10;https://another-site.com/rss"></textarea></label>
+          <p class="hint">One URL per line. Lines starting with <code>#</code> are ignored. Feeds you already have are skipped — or moved into the chosen folder if you pick one. Titles and articles are fetched in the background after adding.</p>
+          <div class="grid2">
+            <label>Put them in a folder (optional)<select name="folder" id="bulkFolder"></select></label>
+            <label id="bulkNewFolderWrap" class="hidden">New folder name<input name="newFolder" id="bulkNewFolder" placeholder="e.g. Interior Design" maxlength="100"></label>
+          </div>
+          <p class="hint">Pick an existing folder or choose “New folder…” to create one. Existing names are reused even if the capitalisation differs. Leave as “No folder” to file them under Uncategorized.</p>
+          <div class="row-end"><button class="btn primary" type="submit">Add feeds</button></div>
+        </form>
+        <form data-pane="search" id="addSearchForm" class="pane">
+          <label>Search query<input name="query" required placeholder='e.g. "Fortinet" vulnerability  OR  ransomware bank'></label>
+          <p class="hint">Creates a live news-search feed. Google News supports <code>"exact phrase"</code>, <code>OR</code>, <code>-exclude</code>, <code>site:</code> and <code>when:7d</code>.</p>
+          <div class="grid3">
+            <label>Provider<select name="provider"><option value="google">Google News</option><option value="bing">Bing News</option></select></label>
+            <label>Language / region<select name="locale" id="localeSel"></select></label>
+            <label>Folder<input name="category" list="catList" value="Searches"></label>
+          </div>
+          <div class="row-end"><button class="btn primary" type="submit">Create search feed</button></div>
+        </form>
+        <form data-pane="social" id="addSocialForm" class="pane">
+          <div class="grid2">
+            <label>Network
+              <select name="network" id="socialNet">
+                <option value="bluesky">Bluesky account</option>
+                <option value="mastodon">Mastodon account</option>
+                <option value="reddit">Reddit subreddit</option>
+                <option value="youtube">YouTube channel</option>
+              </select>
+            </label>
+            <label>Folder<input name="category" list="catList" value="Social"></label>
+          </div>
+          <label><span id="socialLbl">Handle</span><input name="value" required id="socialVal" placeholder="e.g. cisa.gov"></label>
+          <p class="hint" id="socialHint"></p>
+          <div class="row-end"><button class="btn primary" type="submit">Follow</button></div>
+        </form>
+        <form data-pane="monitor" id="addMonitorForm" class="pane">
+          <label>Page URL<input name="url" type="url" required placeholder="https://vendor.example.com/security-advisories"></label>
+          <p class="hint">For sites without RSS. <span class="app-name">Sarecurity</span> saves the page's text and creates an article each time it changes, showing the lines added and removed.</p>
+          <div class="grid2">
+            <label>Title (optional)<input name="title" placeholder="Use the page title"></label>
+            <label>Folder<input name="category" list="catList" value="Monitored pages"></label>
+          </div>
+          <label>Only watch lines containing (optional)<input name="watch" placeholder="e.g. CVE-  or  Price"></label>
+          <details><summary>Page requires login</summary>
+            <div class="grid2">
+              <label>Username<input name="authUser" autocomplete="off"></label>
+              <label>Password<input name="authPass" type="password" autocomplete="new-password"></label>
+            </div>
+          </details>
+          <div class="row-end"><button class="btn primary" type="submit">Start monitoring</button></div>
+        </form>
+        <form data-pane="save" id="savePageForm" class="pane">
+          <label>Web page URL<input name="url" type="url" required placeholder="https://…"></label>
+          <p class="hint">Saves a clean, readable copy of any page to <b>Saved pages</b> and your <b>Read later</b> list.</p>
+          <p class="hint">Bookmarklet: drag this to your bookmarks bar to save the page you're on in one click: <a id="bookmarklet" class="btn small" href="#"><svg class="ico"><use href="#i-download"></use></svg> Save to <span class="app-name">Sarecurity</span></a></p>
+          <div class="row-end"><button class="btn primary" type="submit">Save page</button></div>
+        </form>
+        <div data-pane="catalog" class="pane">
+          <p class="hint">Curated cyber security sources. Tick to subscribe.</p>
+          <div id="catalogList" class="catalog"></div>
+        </div>
+        <form data-pane="opml" id="opmlForm" class="pane">
+          <label>OPML file<input type="file" name="file" accept=".opml,.xml,text/xml"></label>
+          <label>…or paste OPML<textarea name="text" rows="6" placeholder="<opml>…</opml>"></textarea></label>
+          <div class="row-end"><a class="btn" href="/api/opml" download>Export current OPML</a><button class="btn primary" type="submit">Import</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <datalist id="catList"></datalist>
+  <datalist id="tagList"></datalist>
+  <datalist id="fontList">
+    <option value="Lexend"><option value="Arvo"><option value="Google Sans Code">
+    <option value="Inter"><option value="Roboto"><option value="Open Sans"><option value="Lato"><option value="Source Sans 3">
+    <option value="Nunito"><option value="IBM Plex Sans"><option value="Work Sans"><option value="Montserrat"><option value="Poppins">
+    <option value="Atkinson Hyperlegible"><option value="Space Grotesk"><option value="Manrope"><option value="DM Sans"><option value="Oswald">
+    <option value="Merriweather"><option value="Lora"><option value="Literata"><option value="Source Serif 4"><option value="Crimson Pro">
+    <option value="Playfair Display"><option value="EB Garamond"><option value="IBM Plex Serif">
+    <option value="JetBrains Mono"><option value="Fira Code"><option value="IBM Plex Mono"><option value="Roboto Mono"><option value="Source Code Pro"><option value="Space Mono">
+  </datalist>
+
+  <!-- Edit feed modal -->
+  <div id="editModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+    <div class="modal-card narrow">
+      <div class="modal-head"><h3 id="editTitle">Edit feed</h3><button class="icon-btn close" aria-label="Close"><svg class="ico"><use href="#i-close"></use></svg></button></div>
+      <form id="editForm" class="modal-body">
+        <label>Title<input name="title" required></label>
+        <label>Folder<input name="category" list="catList"></label>
+        <label>URL<input name="url" readonly></label>
+        <label class="check"><input type="checkbox" name="enabled"> Enabled (fetch on refresh)</label>
+        <label class="check"><input type="checkbox" name="boost"> <svg class="ico"><use href="#i-bolt"></use></svg> Boost: check every 5 minutes</label>
+        <label class="check"><input type="checkbox" name="autoFull"> Always load the full article when opened</label>
+        <label data-only="monitor" id="editWatchLabel">Only watch lines containing<input name="watch"></label>
+        <p class="hint hidden" id="editWebFeedNote">This web feed was built by picking elements from the page. Those elements are re-checked on every refresh for new items.</p>
+        <details><summary>Login (HTTP Basic)</summary>
+          <div class="grid2">
+            <label>Username<input name="authUser" autocomplete="off"></label>
+            <label>Password<input name="authPass" type="password" autocomplete="new-password"></label>
+          </div>
+        </details>
+        <p class="hint err-text" id="editErr"></p>
+        <div class="row-between">
+          <button type="button" class="btn danger" id="deleteFeedBtn">Unsubscribe</button>
+          <button class="btn primary" type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings modal -->
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <div class="modal-card wide">
+      <div class="modal-head"><h3 id="setTitle">Settings</h3><button class="icon-btn close" aria-label="Close"><svg class="ico"><use href="#i-close"></use></svg></button></div>
+      <div class="tabs" data-tabs="settings">
+        <button data-tab="general" class="on">General</button>
+        <button data-tab="appearance">Appearance</button>
+        <button data-tab="rules">Alert Rules</button>
+        <button data-tab="notifications">Notifications</button>
+        <button data-tab="ai" data-admin-only>AI</button>
+        <button data-tab="auth" data-admin-only>Authentication</button>
+        <button data-tab="team" data-admin-only>Team</button>
+      </div>
+      <form id="settingsForm" class="modal-body">
+        <div data-pane="appearance" class="pane">
+          <p class="hint">Themes sync across devices. Add your birthday in <b>General</b> to have the Birthday theme switch on automatically.</p>
+          <div id="themeGrid" class="theme-grid"></div>
+          <fieldset>
+            <legend>Layout (this browser)</legend>
+            <label>Article view<select id="setViewMode"><option value="list">List (three panes)</option><option value="cards">Cards (grid, article opens as a panel)</option></select></label>
+            <div class="grid3">
+              <label>List density<select id="setDensity"><option value="comfortable">Comfortable</option><option value="compact">Compact</option><option value="titles">Titles only</option></select></label>
+              <label>Reader text size<input type="range" id="setFont" min="13" max="24" step="1"></label>
+              <label>Reader width<select id="setWidth"><option value="640px">Narrow</option><option value="780px">Medium</option><option value="980px">Wide</option><option value="100%">Full</option></select></label>
+            </div>
+            <label class="check"><input type="checkbox" id="setThumbs"> Show thumbnails in the list</label>
+            <p class="hint">Drag the edges between panes to resize them, double-click an edge to reset<span class="only-desktop">, and press <kbd>[</kbd> to hide the sidebar</span>.</p>
+          </fieldset>
+          <fieldset>
+            <legend>Mobile quick-add button</legend>
+            <label class="check"><input type="checkbox" name="quickAdd.enabled" id="quickAddEnabled"> Show a floating quick-action button in the bottom-right corner on phones</label>
+            <label>When tapped, open
+              <select name="quickAdd.action" id="quickAddAction">
+                <option value="find">Search content - articles, notes and tags</option>
+                <option value="rss">RSS / Website - add a feed</option>
+                <option value="search">News search - follow a topic</option>
+                <option value="save">Save page - readable copy</option>
+                <option value="monitor">Monitor page - watch for changes</option>
+                <option value="social">Social &amp; video account</option>
+                <option value="bulk">Bulk add URLs</option>
+                <option value="catalog">Source catalogue</option>
+                <option value="opml">Import OPML</option>
+              </select>
+            </label>
+          </fieldset>
+          <fieldset data-admin-only>
+            <legend>Name, logo &amp; favicon</legend>
+            <label>App name<input name="appName" id="appNameInput" maxlength="40" placeholder="Default" autocomplete="off"></label>
+            <p class="hint">Shown in the header, browser tab, emails, notifications, OPML exports and the login prompt. Leave it empty to use the default app name.</p>
+            <p class="hint">PNG, JPG, GIF, WebP, SVG or ICO, up to 512 KB. Square images work best for the favicon. If you only upload a logo, it's also used as the favicon.</p>
+            <div class="brand-row">
+              <div class="brand-preview" id="logoPreview"></div>
+              <div><b>Logo</b><span class="muted small"> (top-left of the app)</span><br>
+                <label class="btn small file-btn">Upload…<input type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml,image/x-icon,.ico" data-brand="logo" hidden></label>
+                <button type="button" class="btn small" data-brand-remove="logo">Reset to default</button></div>
+            </div>
+            <div class="brand-row">
+              <div class="brand-preview small" id="faviconPreview"></div>
+              <div><b>Favicon</b><span class="muted small"> (browser tab &amp; bookmarks)</span><br>
+                <label class="btn small file-btn">Upload…<input type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml,image/x-icon,.ico" data-brand="favicon" hidden></label>
+                <button type="button" class="btn small" data-brand-remove="favicon">Reset to default</button></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Fonts (Google Fonts)</legend>
+            <p class="hint">Type a family name from <a href="https://fonts.google.com" target="_blank" rel="noopener noreferrer">fonts.google.com</a> or use the dropdown list to select a custom font.</p>
+            <div class="font-row"><label>Interface (menus, lists, buttons)<input name="fonts.ui" list="fontList" data-font="ui" placeholder="Lexend"></label><div class="font-preview" data-preview="ui">Ransomware gang claims attack on supplier · 12m</div></div>
+            <div class="font-row"><label>Article text<input name="fonts.reader" list="fontList" data-font="reader" placeholder="Lexend"></label><div class="font-preview" data-preview="reader">Attackers exploited the flaw to deploy a web shell.</div></div>
+            <div class="font-row"><label>Headings &amp; titles<input name="fonts.headings" list="fontList" data-font="headings" placeholder="Arvo"></label><div class="font-preview" data-preview="headings"><b>Critical zero-day patched</b></div></div>
+            <div class="font-row"><label>Code, IOCs &amp; CVEs<input name="fonts.mono" list="fontList" data-font="mono" placeholder="Google Sans Code"></label><div class="font-preview" data-preview="mono">CVE-2026-1234 · 185.220.101.4 · a1b2c3d4</div></div>
+            <p class="hint">Fonts are downloaded from Google's servers by your browser.</p>
+            <div class="row-start">
+              <input type="checkbox" name="fonts.terminal" id="terminalFontsChk" class="hidden">
+              <button type="button" class="btn small" id="terminalFontsBtn" aria-pressed="false">Use terminal fonts</button>
+              <span class="muted small">Make every text style monospace when the Terminal theme is active.</span>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Web app icon</legend>
+            <p class="hint">Choose the icon used when you install the app from your browser (Install app, or Add to Home Screen). Pick any of the 25 designs (Classic, the book in 22 theme colours, the Catalonian Sagrada Fam&iacute;lia or the England St George's cross newspaper), or match your active colour theme. Custom uploaded favicons still apply to the browser tab. If the app is already installed, reinstall or re-add it to pick up the new icon.</p>
+            <div id="appIconGrid" class="app-icon-grid"></div>
+            <div class="row-start wrap">
+              <button type="button" class="btn hidden" id="installAppBtn"><svg class="ico"><use href="#i-download"></use></svg> Install web app</button>
+              <span class="muted small" id="installAppHint">You can also install from your browser menu (or Share &rarr; Add to Home Screen on iPhone and iPad).</span>
+            </div>
+          </fieldset>
+          <fieldset class="android-icon-field">
+            <legend>Android app icon</legend>
+            <p class="hint">Choose the icon the Android app shows on your home screen and in the app drawer. There are 25 to pick from: Classic, the book in each of the 22 theme colours, the Catalonian Sagrada Família or the England St George's cross newspaper. Opens the icon picker in the app (version 1.6.3 or later for Buzz and England).</p>
+            <a class="btn" id="androidIconBtn" href="sarecurity://icon"><svg class="ico"><use href="#i-phone"></use></svg> Change app icon</a>
+          </fieldset>
+          <fieldset>
+            <legend>Spotlights: highlight terms in titles and text</legend>
+            <div id="spotList" class="spots"></div>
+            <button type="button" class="btn small" id="addSpotBtn"><svg class="ico"><use href="#i-plus"></use></svg> Add term</button>
+          </fieldset>
+          <fieldset>
+            <legend>Custom CSS</legend>
+            <label>Applied on top of the theme<textarea name="customCss" rows="6" class="mono" placeholder=".art-title { font-size: 15px; }&#10;:root { --accent: #ff6600; }"></textarea></label>
+          </fieldset>
+        </div>
+
+        <div data-pane="rules" class="pane">
+          <p class="hint">Rules run on every new article. Each one can tag, star, save for later, mark read, raise an alert (email + Alerts view) or hide it.</p>
+          <div id="rulesList" class="rules"></div>
+          <div class="row-start"><button type="button" class="btn" id="addRuleBtn"><svg class="ico"><use href="#i-plus"></use></svg> Add rule</button><button type="button" class="btn" id="applyRulesBtn">Save &amp; apply to existing articles</button></div>
+          <fieldset>
+            <legend>Filters</legend>
+            <label>Mute words: hide articles containing any of these (one per line)<textarea name="filters.mute" rows="3" placeholder="sponsored&#10;webinar"></textarea></label>
+            <label class="check"><input type="checkbox" name="filters.dedupe"> Hide duplicate stories (same headline from several feeds or searches)</label>
+            <p class="hint">Hidden articles can be found in the <b>Filtered Out</b> section.</p>
+          </fieldset>
+        </div>
+
+        <div data-pane="notifications" class="pane">
+          <fieldset>
+            <legend>Push notifications</legend>
+            <label class="check"><input type="checkbox" id="pushToggle" disabled> Send push notifications to this device, even when the app is closed</label>
+            <div class="row-start wrap" style="margin-top:8px">
+              <button type="button" class="btn small" id="pushTestBtn" disabled><svg class="ico"><use href="#i-bell"></use></svg> Send test notification</button>
+              <button type="button" class="btn small hidden" id="pushAppSettingsBtn"><svg class="ico"><use href="#i-settings"></use></svg> Open notification settings</button>
+            </div>
+            <p class="hint" id="pushStatus">Checking this device…</p>
+            <p class="hint" id="pushHelp">Uses Web Push. On Android, turn it on in the Android app (version 1.1.0 or later) or in Chrome, Edge, Firefox or Samsung Internet. On iPhone and iPad, add the app to your Home Screen first (iOS 16.4 or later). Turn it on separately for each browser or device.</p>
+          </fieldset>
+          <fieldset>
+            <legend>Sign-in alerts</legend>
+            <label class="check"><input type="checkbox" name="signInAlerts" id="signInAlerts"> Notify me when someone signs in to my account</label>
+            <p class="hint">Each successful sign-in sends a push notification to this account's subscribed devices with the IP address, browser, user agent and time. Requires push notifications. Turn this off to stop sign-in alerts for your account.</p>
+          </fieldset>
+          <fieldset class="desktop-notify-field">
+            <legend>Desktop notifications</legend>
+            <label class="check"><input type="checkbox" id="notifyToggle"> Show a desktop notification for new alert articles while the app is open in this browser</label>
+            <p class="hint">For alerts when the app is closed, use push notifications above. When push is on for this browser, it handles notifications while the app is open too.</p>
+          </fieldset>
+          <label class="check"><input type="checkbox" name="email.enabled"> Enable email notifications</label>
+          <fieldset data-admin-only>
+            <legend>Admin email &amp; app address</legend>
+            <div class="grid2">
+              <label>Admin email address (used for sign-in links)<input id="ownerEmail" type="email" autocomplete="email" placeholder="you@example.com"></label>
+              <label>App address used in emails<input id="publicUrl" type="url" placeholder="https://news.example.com"></label>
+            </div>
+            <p class="hint">The admin email is the owner account's address and receives sign-in links. The app address is used in sign-in links, invitations and emails; enter the full address people use to open the app, e.g. https://news.example.com.</p>
+          </fieldset>
+          <fieldset>
+            <legend>When emails are sent</legend>
+            <div class="grid3">
+              <label>Mode
+                <select name="email.mode">
+                  <option value="instant">Instant alerts (after each refresh)</option>
+                  <option value="digest">Digest only</option>
+                  <option value="both">Instant alerts + digest</option>
+                </select>
+              </label>
+              <label>Digest frequency
+                <select name="email.frequency" id="emailFrequency">
+                  <option value="daily">Daily</option>
+                  <option value="weekly">Weekly</option>
+                </select>
+              </label>
+              <label id="digestDayWrap" class="hidden">Weekly digest day
+                <select name="email.digestDay">
+                  <option value="0">Sunday</option>
+                  <option value="1">Monday</option>
+                  <option value="2">Tuesday</option>
+                  <option value="3">Wednesday</option>
+                  <option value="4">Thursday</option>
+                  <option value="5">Friday</option>
+                  <option value="6">Saturday</option>
+                </select>
+              </label>
+            </div>
+            <div class="grid2">
+              <label>Digest hour (server local time)<input name="email.digestHour" type="number" min="0" max="23"></label>
+              <label>Maximum articles per digest<input name="email.maxItems" type="number" min="1" max="500"></label>
+            </div>
+            <label>What to email
+              <select name="email.scope">
+                <option value="alerts">Only articles that trigger an alert with “Email me” switched on</option>
+                <option value="all">Every new article</option>
+              </select>
+            </label>
+            <p class="hint">Create and edit alerts in the sidebar under <b>Alerts</b> (click +, or right-click an alert).</p>
+          </fieldset>
+          <div class="grid2">
+            <label>Send to (comma-separated)<input name="email.to" id="emailTo" placeholder="soc@example.com"></label>
+            <label data-admin-only>From address<input name="email.from" placeholder="Alerts &lt;alerts@example.com&gt;"></label>
+          </div>
+          <p class="hint" data-member-only>The mail server is set up by your team admin. Leave “Send to” empty to use your sign-in address.</p>
+          <fieldset data-admin-only>
+            <legend>SMTP server (shared by the whole team, also used for sign-in emails)</legend>
+            <div class="grid3">
+              <label>Host<input name="email.smtp.host" placeholder="smtp.office365.com"></label>
+              <label>Port<input name="email.smtp.port" type="number" min="1" max="65535"></label>
+              <label class="check pad-top"><input type="checkbox" name="email.smtp.secure"> Implicit TLS (port 465)</label>
+            </div>
+            <div class="grid2">
+              <label>Username<input name="email.smtp.user" autocomplete="off"></label>
+              <label>Password<input name="email.smtp.pass" type="text" class="secret-input" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-protonpass-ignore="true" data-form-type="other"></label>
+            </div>
+          </fieldset>
+          <label class="check"><input type="checkbox" name="email.includeAi"> Include AI analysis / briefing in emails (requires AI to be configured)</label>
+          <p class="hint">Digest briefings use your personal AI briefing prompt from General settings (or the built-in generic briefing if it is blank).</p>
+          <label class="check"><input type="checkbox" name="email.includeIntelligence"> Include Article intelligence in digest emails (combined AI headlines and summaries for related stories; requires AI to be configured)</label>
+          <p class="hint">Adds an <b>Article intelligence</b> section to each digest, grouping related stories and alert names into one AI headline and summary. It uses the shared AI connection and counts as one AI request toward your daily allowance (for team members). Skipped if AI is not configured or the allowance is used up.</p>
+          <label class="check"><input type="checkbox" name="email.intelligenceOnly"> Only send Article intelligence stories in digests (hide the individual article list)</label>
+          <p class="hint">With the option above ticked, the digest uses the combined stories as its content and hides the individual articles. Each story includes links to its source articles. If AI is unavailable or the allowance is used up, the normal article list is still sent.</p>
+          <fieldset>
+            <legend>Digest email content &amp; style</legend>
+            <div class="grid2">
+              <label>Subject line<input name="email.digestSubject" maxlength="200" placeholder="[{app}] Daily digest – {count} item(s)"></label>
+              <label>Heading<input name="email.digestHeading" maxlength="200" placeholder="Daily security digest – {date}"></label>
+            </div>
+            <p class="hint">Placeholders <code>{app}</code>, <code>{date}</code> and <code>{count}</code> work in the subject, heading, intro and footer.</p>
+            <div class="grid2">
+              <label>Intro message (optional)<textarea name="email.digestIntro" rows="2" maxlength="1000" placeholder="Good morning — here are the stories that matter today."></textarea></label>
+              <label>Footer / sign-off (optional)<textarea name="email.digestFooter" rows="2" maxlength="1000" placeholder="Sent by the security team."></textarea></label>
+            </div>
+            <div class="grid2">
+              <label>Accent colour<input name="email.accentColor" type="color" class="color-in" value="#2563eb"></label>
+              <div>
+                <div class="muted small" style="margin: 12px 0 2px">Show in each article</div>
+                <div class="email-options">
+                  <label class="check"><input type="checkbox" name="email.showSource"> Source</label>
+                  <label class="check"><input type="checkbox" name="email.showDate"> Date</label>
+                  <label class="check"><input type="checkbox" name="email.showSummary"> Summary</label>
+                  <label class="check"><input type="checkbox" name="email.showMatches"> Alert badges</label>
+                  <label class="check"><input type="checkbox" name="email.showSeverity"> AI severity</label>
+                </div>
+              </div>
+            </div>
+            <p class="hint">The accent colour styles headings, links and the top border. Alert badges use each alert's own colour, just like in the app.</p>
+          </fieldset>
+          <div class="row-end">
+            <button type="button" class="btn" id="previewEmailBtn">Preview digest</button>
+            <button type="button" class="btn" id="digestNowBtn">Send digest now</button>
+            <button type="button" class="btn" id="testEmailBtn">Save &amp; send test email</button>
+          </div>
+        </div>
+
+        <div data-pane="ai" class="pane" data-admin-only>
+          <label class="check"><input type="checkbox" name="ai.enabled"> Enable AI features (analysis, mentions, tag suggestions, Q&amp;A, translation, reports)</label>
+          <label>Server-side AI provider
+            <select name="ai.provider" id="aiProvider"></select>
+          </label>
+          <p class="hint" id="aiProviderHint"></p>
+          <label>Endpoint URL<input id="aiEndpoint" type="url" autocomplete="off"></label>
+          <div class="grid2">
+            <label><span id="aiKeyLabel">API key</span><input id="aiKey" type="text" class="secret-input" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-protonpass-ignore="true" data-form-type="other"></label>
+            <label><span id="aiModelLabel">Model</span>
+              <span class="model-row"><input id="aiModel" list="aiModelList" autocomplete="off"><button type="button" class="btn small" id="aiModelsBtn" title="List the models this endpoint offers">Fetch models</button></span>
+            </label>
+          </div>
+          <datalist id="aiModelList"></datalist>
+          <label id="aiVersionRow">API version<input id="aiVersion"></label>
+          <label class="check"><input type="checkbox" name="ai.preferNano" id="aiPreferNano"> Use Gemini Nano on-device when available (optional)</label>
+          <p class="hint" id="aiNanoHint">Optional. When Gemini Nano is available on this device, interactive AI actions run locally. Otherwise the server-side AI provider above is used.</p>
+          <div id="aiNanoBox" class="hidden" style="margin:8px 0 12px">
+            <p class="hint" id="aiNanoStatus">Checking Gemini Nano…</p>
+            <div id="aiNanoProgress" class="nano-progress hidden" role="progressbar" aria-label="Gemini Nano download progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="aiNanoProgressBar"></span></div>
+            <button type="button" class="btn small" id="aiNanoBtn">Check Gemini Nano</button>
+          </div>
+          <label class="check"><input type="checkbox" name="ai.autoAnalyzeAlerts"> Automatically analyse new alert articles</label>
+          <label class="check"><input type="checkbox" name="ai.memberAccess"> Allow team members to use the shared AI connection</label>
+          <div class="grid2">
+            <label>Daily AI request limit per member (0 = no limit)<input name="ai.memberDailyLimit" type="number" min="0" max="100000" step="1"></label>
+          </div>
+          <p class="hint">Team members use the shared connection without seeing its keys. Each AI request is counted per person and shown in the Team tab. Members' email digest briefings count too and respect the same switch and daily limit. Your own admin requests are not limited.</p>
+          <p class="hint">These AI settings are shared by the whole team: members use them without ever seeing the keys. Each provider keeps its own endpoint, model and key, so you can switch providers without re-entering them. Keys stay on this server (in <code>data/system.json</code>) and are never sent to browsers. Every AI result shows the model that produced it.</p>
+          <fieldset id="intelScheduleBox">
+            <legend>Article intelligence — automatic headlines</legend>
+            <label class="check"><input type="checkbox" name="intelSchedule.enabled" id="intelAutoEnabled"> Run automatic headlines on a schedule</label>
+            <div class="grid3">
+              <label>Frequency
+                <select name="intelSchedule.frequency" id="intelAutoFreq">
+                  <option value="6h">Every 6 hours</option>
+                  <option value="12h">Every 12 hours</option>
+                  <option value="daily">Daily</option>
+                  <option value="2d">Every 2 days</option>
+                  <option value="weekly">Weekly</option>
+                  <option value="custom">Custom (hours)</option>
+                </select>
+              </label>
+              <label>Run at (server local time)<input name="intelSchedule.time" id="intelAutoTime" type="time" step="60"></label>
+              <label id="intelAutoHoursWrap">Custom interval (hours, 1-720)<input name="intelSchedule.customHours" id="intelAutoHours" type="number" min="1" max="720" step="1"></label>
+            </div>
+            <p class="hint" id="intelScheduleHint">Combines similar articles and alerts from All articles into AI headlines on a schedule, using this AI connection and counting toward this workspace's daily AI allowance.</p>
+          </fieldset>
+          <div class="row-end"><span id="aiStatus" class="muted small" style="margin-right:auto"></span><button type="button" class="btn" id="testAiBtn">Save &amp; test connection</button></div>
+        </div>
+
+        <div data-pane="general" class="pane on">
+          <fieldset>
+            <legend>CVE tracker</legend>
+            <label class="check"><input type="checkbox" name="cve.enabled"> Enable the CVE tracker section (NVD + CISA KEV), its dashboard and CVE context for AI</label>
+            <p class="hint">Adds <b>CVE tracker</b> and <b>CVE dashboard</b> to the sidebar. Recent CVEs from NVD are combined with CISA's Known Exploited Vulnerabilities catalogue, showing severity, ransomware use and remediation deadlines. The data is cached on the server every 6 hours and refreshed on demand. When enabled, AI article analysis, Q&amp;A, briefings and reports automatically receive matching CVE details for any CVE IDs mentioned in your articles, and you can generate an AI triage briefing from CVE data. Turn it off to hide the section and stop using CVE data in AI.</p>
+          </fieldset>
+          <div class="grid3">
+            <label data-admin-only>Refresh every (minutes)<input name="refreshMinutes" type="number" min="5" max="1440"></label>
+            <label>Keep articles for (days)<input name="retentionDays" type="number" min="1" max="3650"></label>
+            <label>Default search language<select name="searchLocale" id="defLocaleSel"></select></label>
+          </div>
+          <p class="hint">Starred, read-later and saved articles are never deleted. Boosted feeds are checked every 5 minutes.</p>
+          <label>AI briefing prompt (optional)<textarea name="briefingPrompt" rows="3" maxlength="3000" placeholder="Leave blank for the built-in generic briefing. Used for the AI Briefing button and AI digest emails."></textarea></label>
+          <p class="hint">Personal to your account. The built-in prompt writes a generic Markdown briefing with a summary, key points, details and recommended actions.</p>
+          <fieldset>
+            <legend>Birthday theme</legend>
+            <div class="grid2" style="max-width:440px">
+              <label>Month<select id="birthdayMonth" aria-label="Birthday month"></select></label>
+              <label>Day<select id="birthdayDay" aria-label="Birthday day"></select></label>
+            </div>
+            <p class="hint">Optional. Only the month and day are saved — never the year. On your birthday the <b>Birthday</b> theme switches on automatically for that day only; your saved theme returns the next day. Choose another theme at any time to override it.</p>
+            <button type="button" class="btn small" id="birthdayClearBtn">Clear birthday</button>
+          </fieldset>
+          <fieldset id="offlineBox">
+            <legend>Offline reading (this device)</legend>
+            <label class="check"><input type="checkbox" id="offlineSave"> Save recent articles on this device so you can read them without a connection</label>
+            <div class="row-start" style="margin-top:8px">
+              <button type="button" class="btn small" id="offlineClearBtn"><svg class="ico"><use href="#i-trash"></use></svg> Clear offline articles</button>
+            </div>
+            <p class="hint" id="offlineStatus">Checking what is saved for offline reading.</p>
+            <p class="hint">When you are online, the app saves the latest article lists and the first 10 recent articles in this browser or app, so they open without a connection. Opening articles and refreshing feeds need a connection. This setting applies to this device only.</p>
+          </fieldset>
+          <fieldset class="android-auto-field">
+            <legend>Android Auto</legend>
+            <p class="hint">Listen to your latest news, unread articles, alerts and saved pages in the car with the Android app (version 1.3.0 or later). Pair the app once below, then open Android Auto and choose the app from the media apps.</p>
+            <div class="row-start wrap">
+              <button type="button" class="btn" id="autoPairBtn"><svg class="ico"><use href="#i-phone"></use></svg> Connect Android Auto</button>
+              <a class="btn hidden" id="autoOpenAppBtn" href="#">Open the Android app to finish</a>
+            </div>
+            <div id="autoPairBox" class="hidden" style="margin-top:10px">
+              <p class="hint">Pairing code (valid for 10 minutes): <b id="autoPairCode" class="mono" style="font-size:16px;letter-spacing:1px"></b></p>
+              <p class="hint">If the button above does not open the app, long-press the app icon on your phone, choose <b>Connect Android Auto</b>, and enter this code.</p>
+            </div>
+            <div id="autoDevices" class="muted small" style="margin-top:8px"></div>
+          </fieldset>
+          <div class="row-start wrap">
+            <a class="btn" href="/api/opml" download>Export OPML</a>
+            <button type="button" class="btn" id="restoreBtn">Add default cyber sources</button>
+            <button type="button" class="btn" id="shortcutsSettingsBtn"><svg class="ico"><use href="#i-keyboard"></use></svg> Keyboard shortcuts</button>
+            <button type="button" class="btn" id="tourSettingsBtn">Show tutorial</button>
+            <button type="button" class="btn" id="setupWizardBtn" data-admin-only><svg class="ico"><use href="#i-sparkle"></use></svg> Setup wizard</button>
+          </div>
+        </div>
+        <div data-pane="auth" class="pane" data-admin-only>
+          <div class="team-status" id="teamStatus"></div>
+          <fieldset>
+            <legend>Sign-in &amp; security</legend>
+            <label class="check"><input type="checkbox" id="authEnabled"> Require sign-in (turn authentication on)</label>
+            <div class="rule-acts" style="margin:4px 0 6px">
+              <span class="muted small">Sign-in methods:</span>
+              <label class="check"><input type="checkbox" id="methodEmail"> Email link / code</label>
+              <label class="check"><input type="checkbox" id="methodPassword"> Username + password</label>
+            </div>
+            <p class="hint">Email sign-in sends a one-time link and code and needs a working SMTP server in Settings → Notifications → Email; switching sign-in on sends you a test email first. Password sign-in needs your own password first (Account security). Passkeys are optional per account and can be added in Account security.</p>
+            <label class="check"><input type="checkbox" id="require2fa"> Require two-factor authentication (authenticator app or passkey) on every account <span class="badge kw" style="margin-left:4px">recommended</span></label>
+            <p class="hint" id="ownerPwHint"></p>
+          </fieldset>
+          <fieldset>
+            <legend>Sessions &amp; access</legend>
+            <div class="grid2">
+              <label>Session length (hours)<input id="sessionHours" type="number" min="1" max="720"></label>
+              <label>Sign-in link &amp; code lifetime (minutes)<input id="linkMinutes" type="number" min="5" max="1440"></label>
+            </div>
+            <p class="hint">People stay signed in for the session length; email sign-in links and codes expire after the link lifetime. Either way your current browser stays signed in, so you can't lock yourself out. Locked out? Stop the server and run <code>npm run auth-off</code>.</p>
+            <label>Allowed email addresses for email sign-in (one per line)
+              <textarea id="allowedEmails" rows="3" placeholder="alex@example.com&#10;sam@example.com"></textarea>
+            </label>
+            <label>Allowed email domains for email sign-in (one per line)
+              <textarea id="allowedDomains" rows="2" placeholder="example.com"></textarea>
+            </label>
+            <p class="hint">These are email addresses that have their own account and can sign in using email + sign-in code. Existing member accounts can always sign in with their email when email sign-in is on; adding an address or domain here also lets that email sign in and creates a member account on first sign-in.</p>
+          </fieldset>
+          <div class="row-end"><button type="button" class="btn primary" id="saveAuthBtn">Save authentication settings</button></div>
+        </div>
+
+        <div data-pane="team" class="pane" data-admin-only>
+          <fieldset>
+            <legend>Create a user account</legend>
+            <div class="grid2">
+              <label>Name<input id="newName" maxlength="60" autocomplete="off"></label>
+              <label>Username<input id="newUsername" maxlength="32" autocomplete="off" autocapitalize="none" placeholder="e.g. sam.jones"></label>
+            </div>
+            <div class="grid3">
+              <label>Email (optional)<input id="newEmail" type="email" autocomplete="off"></label>
+              <label>Temporary password<input id="newPassword" type="text" autocomplete="off" placeholder="12+ characters"></label>
+              <label>Role<select id="newRole"><option value="member">Member</option><option value="admin">Admin</option></select></label>
+            </div>
+            <div class="row-between"><button type="button" class="btn small" id="genPw">Generate a temporary password</button><button type="button" class="btn" id="addPersonBtn">Add person</button></div>
+            <p class="hint">Admins can manage Authentication, Team and workspace settings; Members have their own feeds, alerts and settings. Give them the username and temporary password; they must choose their own password when they first sign in, and will be strongly encouraged to add two-factor authentication.</p>
+          </fieldset>
+          <fieldset>
+            <legend>Invite someone by email</legend>
+            <div class="model-row"><input id="inviteEmail" type="email" placeholder="colleague@example.com" autocomplete="off"><button type="button" class="btn" id="inviteBtn">Add &amp; send invite</button></div>
+            <p class="hint" id="inviteSmtpHint">Email invitations are disabled until an SMTP server is configured in Settings → Notifications → Email.</p>
+            <p class="hint">Adds the address to the allowed email list and emails a sign-in link (valid for the link lifetime set in Authentication). Requires sign-in to be ON to send the email; when sign-in is off, the address is only added to the allowed list.</p>
+          </fieldset>
+          <fieldset>
+            <legend>New member defaults</legend>
+            <label>New members start with
+              <select id="newUserTemplate"><option value="blank">A blank workspace + tutorial</option><option value="owner">A copy of the owner's feeds &amp; alerts</option></select>
+            </label>
+            <p class="hint">Applies to every newly created account, whether added with a password or invited by email.</p>
+            <div class="row-end"><button type="button" class="btn" id="saveTeamBtn">Save team settings</button></div>
+          </fieldset>
+          <fieldset>
+            <legend>Team members</legend>
+            <div id="teamList" class="team-list"></div>
+          </fieldset>
+        </div>
+        <div class="row-end sticky-foot"><span id="settingsMsg" class="muted small"></span><button class="btn primary" type="submit">Save settings</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Digest email preview -->
+  <div id="emailPreviewModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="emailPreviewTitle">
+    <div class="modal-card wide">
+      <div class="modal-head"><h3 id="emailPreviewTitle">Digest email preview</h3><button class="icon-btn close" aria-label="Close"><svg class="ico"><use href="#i-close"></use></svg></button></div>
+      <div class="email-preview-meta"><b>Subject:</b> <span id="emailPreviewSubject"></span></div>
+      <div class="email-preview-body"><iframe id="emailPreviewFrame" sandbox title="Digest email preview"></iframe></div>
+    </div>
+  </div>
+
+  <!-- Briefing / report modal -->
+  <div id="briefingModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="briefTitle">
+    <div class="modal-card wide">
+      <div class="modal-head"><h3><svg class="ico"><use href="#i-sparkle"></use></svg> <span id="briefTitle">AI briefing</span></h3><button class="icon-btn close" aria-label="Close"><svg class="ico"><use href="#i-close"></use></svg></button></div>
+      <div class="modal-body">
+        <div id="briefControls">
+          <div class="brief-grid">
+            <label>Scope
+              <select id="briefScope">
+                <option value="view">Current view</option>
+                <option value="all">All feeds</option>
+                <option value="alerts">Alerts only</option>
+                <option value="starred">Starred</option>
+                <option value="later">Read later</option>
+              </select>
+            </label>
+            <label>Window
+              <select id="briefWindow">
+                <option value="1">Last hour</option>
+                <option value="3">Last 3 hours</option>
+                <option value="6">Last 6 hours</option>
+                <option value="12">Last 12 hours</option>
+                <option value="24">Last 24 hours</option>
+                <option value="48">Last 48 hours</option>
+                <option value="72">Last 3 days</option>
+                <option value="168">Last 7 days</option>
+                <option value="336">Last 14 days</option>
+                <option value="720">Last 30 days</option>
+                <option value="custom">Custom…</option>
+              </select>
+            </label>
+            <label id="briefCustomWrap" class="hidden">Custom window
+              <span class="brief-custom">
+                <input id="briefCustomNum" type="number" min="1" max="8760" step="1" value="36" aria-label="Custom window amount">
+                <select id="briefCustomUnit" aria-label="Custom window unit">
+                  <option value="hours">hours</option>
+                  <option value="days">days</option>
+                  <option value="weeks">weeks</option>
+                </select>
+              </span>
+            </label>
+            <label>Max articles<input id="briefMax" type="number" min="1" max="60" step="1" value="60"></label>
+          </div>
+          <p class="hint brief-window-hint" id="briefWindowHint"></p>
+          <div class="brief-grid brief-tune">
+            <label>Briefing style
+              <select id="briefStyle">
+                <option value="standard">Standard</option>
+                <option value="executive">Executive</option>
+                <option value="technical">Technical</option>
+                <option value="threat">Threat intelligence</option>
+                <option value="actions">Actions first</option>
+              </select>
+            </label>
+            <label>Length
+              <select id="briefLength">
+                <option value="concise">Concise</option>
+                <option value="standard">Standard</option>
+                <option value="detailed">Detailed</option>
+              </select>
+            </label>
+            <label class="check brief-unread"><input type="checkbox" id="briefUnread"> Unread only</label>
+          </div>
+          <label>Prompt (optional)<textarea id="briefInstr" rows="3" maxlength="3000" placeholder="Leave blank for the default generic briefing. Saved to your account when you generate, and used for AI digest emails too."></textarea></label>
+          <p class="hint">Your window, style, length and unread choices are remembered for next time. Style and length also shape AI digest briefings.</p>
+        </div>
+        <div id="reportControls" class="hidden">
+          <p class="muted small" id="reportInfo"></p>
+          <label>Instructions (optional)<textarea id="reportInstr" rows="3" placeholder="e.g. Write a one-page report for the CISO focused on risk to UK financial services."></textarea></label>
+        </div>
+        <div class="row-start">
+          <button class="btn primary" id="briefGo">Generate</button>
+          <button class="btn" id="briefCopy" disabled>Copy</button>
+        </div>
+        <div id="briefOut" class="md"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI CVE briefing modal -->
+  <div id="cveAiModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="cveAiTitle">
+    <div class="modal-card wide">
+      <div class="modal-head"><h3><svg class="ico"><use href="#i-bug"></use></svg> <span id="cveAiTitle">AI CVE briefing</span></h3><button class="icon-btn close" aria-label="Close"><svg class="ico"><use href="#i-close"></use></svg></button></div>
+      <div class="modal-body">
+        <p class="muted small" id="cveAiInfo">AI triage of CVE data from the CVE tracker (NVD + CISA KEV).</p>
+        <div class="brief-grid brief-tune" id="cveAiControls">
+          <label>Focus
+            <select id="cveAiFocus">
+              <option value="priority">Priority (KEV + newest)</option>
+              <option value="kev">Actively exploited (KEV)</option>
+              <option value="ransomware">Ransomware-linked KEV</option>
+              <option value="critical">Critical &amp; High (newest)</option>
+              <option value="filter">Current CVE filters</option>
+            </select>
+          </label>
+          <label>Style
+            <select id="cveAiStyle">
+              <option value="standard">Standard</option>
+              <option value="executive">Executive</option>
+              <option value="technical">Technical</option>
+              <option value="threat">Threat intelligence</option>
+              <option value="actions">Actions first</option>
+            </select>
+          </label>
+          <label>Length
+            <select id="cveAiLength">
+              <option value="concise">Concise</option>
+              <option value="standard">Standard</option>
+              <option value="detailed">Detailed</option>
+            </select>
+          </label>
+        </div>
+        <label>Instructions (optional)<textarea id="cveAiInstr" rows="2" maxlength="3000" placeholder="e.g. Focus on internet-facing products our SOC should patch this week."></textarea></label>
+        <div class="row-start">
+          <button type="button" class="btn primary" id="cveAiGo">Generate</button>
+          <button type="button" class="btn" id="cveAiCopy" disabled>Copy</button>
+        </div>
+        <div id="cveAiOut" class="md"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alert editor -->
+  <div id="alertModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="alertTitle">
+    <div class="modal-card">
+      <div class="modal-head"><h3 id="alertTitle">New alert</h3><button class="icon-btn close" aria-label="Close"><svg class="ico"><use href="#i-close"></use></svg></button></div>
+      <form id="alertForm" class="modal-body">
+        <div class="font-row" style="grid-template-columns: 1fr 60px">
+          <label>Alert name<input name="name" required maxlength="80" placeholder="e.g. Fortinet vulnerabilities"></label>
+          <label>Colour<input name="color" type="color" value="#ef4444" class="color-in"></label>
+        </div>
+        <label>Match these words or phrases (one per line, or comma-separated)
+          <textarea name="terms" rows="3" required placeholder="fortinet&#10;fortigate&#10;fortios"></textarea></label>
+        <div class="grid3">
+          <label>Match<select name="mode"><option value="any">Any of them</option><option value="all">All of them</option></select></label>
+          <label>Look in<select name="field"><option value="any">Title + summary</option><option value="title">Title only</option></select></label>
+          <label>Sources<select name="scope" id="alertScope"></select></label>
+        </div>
+        <label>But not if it contains (optional)<input name="exclude" placeholder="e.g. webinar, sponsored"></label>
+        <fieldset>
+          <legend>When it triggers</legend>
+          <div class="rule-acts">
+            <label class="check"><input type="checkbox" name="email" checked> <svg class="ico"><use href="#i-mail"></use></svg> Email me</label>
+            <label class="check"><input type="checkbox" name="desktop" checked> <svg class="ico"><use href="#i-bell"></use></svg> Browser notification (desktop and push)</label>
+            <label class="check"><input type="checkbox" name="star"> <svg class="ico"><use href="#i-star"></use></svg> Star</label>
+            <label class="check"><input type="checkbox" name="readLater"> <svg class="ico"><use href="#i-bookmark"></use></svg> Read later</label>
+            <label class="check">Tag # <input type="text" name="tag" list="tagList" placeholder="optional"></label>
+          </div>
+          <p class="hint">Email needs to be set up in Settings → Email alerts. Browser notifications (desktop while open, and push when closed) are turned on in Settings → Reading.</p>
+        </fieldset>
+        <div class="alert-preview" id="alertPreview"></div>
+        <div class="row-between">
+          <button type="button" class="btn danger" id="deleteAlertBtn">Delete alert</button>
+          <span style="margin-left:auto"><label class="check inline" style="margin-right:12px"><input type="checkbox" name="enabled" checked> Enabled</label><button class="btn primary" type="submit">Save alert</button></span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mobile profile sheet (opened from the hamburger sidebar on phones) -->
+  <div id="profileModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal-card narrow">
+      <div class="modal-head"><h3 id="profileModalTitle">Profile</h3><button type="button" class="icon-btn close" aria-label="Close profile"><svg class="ico"><use href="#i-close"></use></svg></button></div>
+      <div class="modal-body">
+        <div class="user-card"><b id="profileModalName"></b><span id="profileModalEmail" class="muted small"></span><span id="profileModalRole" class="badge"></span></div>
+        <div class="muted small" id="profileModalSession"></div>
+        <div class="profile-mobile-actions">
+          <a class="opt" href="/account"><svg class="ico"><use href="#i-shield"></use></svg> Account security</a>
+          <button type="button" class="opt" id="profileThemeBtn"><svg class="ico"><use href="#i-theme"></use></svg> Theme &amp; appearance</button>
+          <button type="button" class="opt" id="profileTourBtn"><svg class="ico"><use href="#i-cap"></use></svg> Show the tutorial</button>
+          <button type="button" class="opt" id="profileSetupBtn" data-admin-only><svg class="ico"><use href="#i-sparkle"></use></svg> Setup wizard</button>
+          <button type="button" class="opt hidden" id="profileAndroidIntroBtn"><svg class="ico"><use href="#i-phone"></use></svg> Android extras</button>
+          <button type="button" class="opt" id="profileEditNameBtn"><svg class="ico"><use href="#i-edit"></use></svg> Change display name</button>
+          <button type="button" class="opt" id="profileTeamBtn" data-admin-only><svg class="ico"><use href="#i-users"></use></svg> Authentication</button>
+          <button type="button" class="opt danger" id="profileSignOutBtn"><svg class="ico"><use href="#i-logout"></use></svg> Sign out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Android-only first-run introduction -->
+  <div id="androidIntroModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="androidIntroTitle">
+    <div class="modal-card wide tour-card">
+      <div class="modal-head">
+        <h3 id="androidIntroTitle">Android extras</h3>
+        <button class="icon-btn close" aria-label="Close Android introduction"><svg class="ico"><use href="#i-close"></use></svg></button>
+      </div>
+      <div class="tour-body">
+        <div class="tour-art" id="androidIntroArt" aria-hidden="true"></div>
+        <div class="tour-copy">
+          <div class="tour-kicker" id="androidIntroKicker"></div>
+          <h4 id="androidIntroHead"></h4>
+          <p id="androidIntroText"></p>
+          <ul class="tour-points" id="androidIntroPoints"></ul>
+          <div class="tour-cta" id="androidIntroActions"></div>
+        </div>
+      </div>
+      <div class="tour-foot">
+        <div class="tour-dots" id="androidIntroDots" role="tablist" aria-label="Android introduction steps"></div>
+        <div class="tour-actions">
+          <button type="button" class="btn" id="androidIntroSkip">Skip</button>
+          <button type="button" class="btn hidden" id="androidIntroBack"><svg class="ico"><use href="#i-arrow-left"></use></svg> Back</button>
+          <button type="button" class="btn primary" id="androidIntroNext">Next <svg class="ico"><use href="#i-arrow-right"></use></svg></button>
+          <button type="button" class="btn primary hidden" id="androidIntroDone">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- First-run admin setup wizard (web) -->
+  <div id="webSetupModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="webSetupTitle">
+    <div class="modal-card wide tour-card web-setup-card">
+      <div class="modal-head">
+        <h3 id="webSetupTitle">Set up <span class="app-name">Sarecurity</span></h3>
+        <button type="button" class="icon-btn close" aria-label="Close setup"><svg class="ico"><use href="#i-close"></use></svg></button>
+      </div>
+      <div class="modal-body web-setup-body" id="webSetupBody"></div>
+      <div class="tour-foot">
+        <div class="tour-dots" id="webSetupDots" role="tablist" aria-label="Setup steps"></div>
+        <div class="tour-actions">
+          <button type="button" class="btn" id="webSetupSkip">Skip setup</button>
+          <button type="button" class="btn hidden" id="webSetupBack"><svg class="ico"><use href="#i-arrow-left"></use></svg> Back</button>
+          <button type="button" class="btn primary" id="webSetupNext">Next <svg class="ico"><use href="#i-arrow-right"></use></svg></button>
+          <button type="button" class="btn primary hidden" id="webSetupDone">Finish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- First-run tutorial -->
+  <div id="tourModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+    <div class="modal-card wide tour-card">
+      <div class="modal-head">
+        <h3 id="tourTitle">Welcome to <span class="app-name">Sarecurity</span></h3>
+        <button class="icon-btn close" aria-label="Close tutorial"><svg class="ico"><use href="#i-close"></use></svg></button>
+      </div>
+      <div class="tour-body">
+        <div class="tour-art" id="tourArt" aria-hidden="true"></div>
+        <div class="tour-copy">
+          <div class="tour-kicker" id="tourKicker"></div>
+          <h4 id="tourHead"></h4>
+          <p id="tourText"></p>
+          <ul class="tour-points" id="tourPoints"></ul>
+          <div class="tour-cta hidden" id="tourCta">
+            <button type="button" class="btn primary" id="tourAdd"><svg class="ico"><use href="#i-plus"></use></svg> Add your first feed</button>
+            <button type="button" class="btn" id="tourDefaults">Add built-in security sources</button>
+          </div>
+        </div>
+      </div>
+      <div class="tour-foot">
+        <div class="tour-dots" id="tourDots" role="tablist" aria-label="Tutorial steps"></div>
+        <div class="tour-actions">
+          <button type="button" class="btn" id="tourSkip">Skip tour</button>
+          <button type="button" class="btn hidden" id="tourBack"><svg class="ico"><use href="#i-arrow-left"></use></svg> Back</button>
+          <button type="button" class="btn primary" id="tourNext">Next <svg class="ico"><use href="#i-arrow-right"></use></svg></button>
+          <button type="button" class="btn primary hidden" id="tourDone">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add a tile to a custom dashboard -->
+  <div id="dashTileModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="dashTileTitle">
+    <div class="modal-card narrow">
+      <div class="modal-head"><h3 id="dashTileTitle">Add a tile</h3><button class="icon-btn close" aria-label="Close"><svg class="ico"><use href="#i-close"></use></svg></button></div>
+      <form id="dashTileForm" class="modal-body">
+        <label>Tile type
+          <select id="dashTileType">
+            <option value="feed">Feed - one source and its latest articles</option>
+            <option value="folder">Folder - every feed in a folder</option>
+            <option value="alert">Alert - articles matching an alert</option>
+            <option value="cve">CVE tracker - a CVE view or severity</option>
+            <option value="chart">Chart - activity or breakdowns as a chart</option>
+          </select>
+        </label>
+        <label>Show<select id="dashTileRef"></select></label>
+        <label id="dashTileStyleWrap" class="hidden">Chart style
+          <select id="dashTileStyle">
+            <option value="auto" selected>Auto - bars for breakdowns, columns over time</option>
+            <option value="bar">Bars - columns or ranked bars</option>
+            <option value="line">Line - trend over the last 30 days</option>
+            <option value="donut">Donut - share of each group</option>
+          </select>
+        </label>
+        <div class="grid2">
+          <label>Width
+            <select id="dashTileW">
+              <option value="2">Tiny - 1/6 width</option>
+              <option value="3">Small - quarter width</option>
+              <option value="4" selected>Medium - third width</option>
+              <option value="5">5/12 width</option>
+              <option value="6">Large - half width</option>
+              <option value="7">7/12 width</option>
+              <option value="8">2/3 width</option>
+              <option value="9">3/4 width</option>
+              <option value="10">5/6 width</option>
+              <option value="11">11/12 width</option>
+              <option value="12">Full width</option>
+            </select>
+          </label>
+          <label>Height
+            <select id="dashTileH">
+              <option value="1" selected>Compact - count only</option>
+              <option value="2">Tall - count and latest items</option>
+              <option value="3">3 rows - more items</option>
+              <option value="4">4 rows</option>
+              <option value="5">5 rows</option>
+              <option value="6">6 rows</option>
+            </select>
+          </label>
+        </div>
+        <p class="hint" id="dashTileHint">Tiles snap to a 12-column grid. Drag a tile's side or corner to resize it.</p>
+        <div class="row-end">
+          <button type="button" class="btn" id="dashTileCancel">Cancel</button>
+          <button type="submit" class="btn primary" id="dashTileAdd"><svg class="ico"><use href="#i-plus"></use></svg> Add tile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Generic prompt / confirm dialog -->
+  <div id="dialogModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <div class="modal-card narrow">
+      <div class="modal-head"><h3 id="dlgTitle"></h3><button class="icon-btn close" aria-label="Close"><svg class="ico"><use href="#i-close"></use></svg></button></div>
+      <form id="dlgForm" class="modal-body">
+        <p id="dlgMsg" class="dlg-msg"></p>
+        <label id="dlgLabel" class="hidden"><span></span><input id="dlgInput" autocomplete="off"></label>
+        <div class="row-end" id="dlgButtons"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Command palette (Ctrl/⌘+K) -->
+  <!-- Keyboard shortcuts -->
+  <div id="shortcutsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle">
+    <div class="modal-card shortcuts-card">
+      <div class="modal-head"><h3 id="shortcutsTitle">Keyboard shortcuts</h3><button class="icon-btn close" aria-label="Close"><svg class="ico"><use href="#i-close"></use></svg></button></div>
+      <div class="modal-body shortcuts-body">
+        <p class="hint">Shortcuts work when you are not typing in a field. Press <kbd>Ctrl</kbd>+<kbd>/</kbd> (or <kbd>&#8984;</kbd>+<kbd>/</kbd>) anytime to open this list.</p>
+        <div class="shortcuts-groups">
+          <section class="shortcut-group">
+            <h4>Reading &amp; navigation</h4>
+            <div class="shortcut-row"><span>Next article</span><span class="shortcut-keys"><kbd>j</kbd><span class="shortcut-sep">/</span><kbd>&darr;</kbd></span></div>
+            <div class="shortcut-row"><span>Previous article</span><span class="shortcut-keys"><kbd>k</kbd><span class="shortcut-sep">/</span><kbd>&uarr;</kbd></span></div>
+            <div class="shortcut-row"><span>Load full article</span><span class="shortcut-keys"><kbd>f</kbd></span></div>
+            <div class="shortcut-row"><span>Open original in new tab</span><span class="shortcut-keys"><kbd>v</kbd></span></div>
+            <div class="shortcut-row"><span>Focus search</span><span class="shortcut-keys"><kbd>/</kbd></span></div>
+            <div class="shortcut-row"><span>Toggle sidebar</span><span class="shortcut-keys"><kbd>[</kbd></span></div>
+            <div class="shortcut-row"><span>Close dialog / clear selection</span><span class="shortcut-keys"><kbd>Esc</kbd></span></div>
+          </section>
+          <section class="shortcut-group">
+            <h4>Article actions</h4>
+            <div class="shortcut-row"><span>Star / unstar</span><span class="shortcut-keys"><kbd>s</kbd></span></div>
+            <div class="shortcut-row"><span>Read later</span><span class="shortcut-keys"><kbd>l</kbd></span></div>
+            <div class="shortcut-row"><span>Mark read / unread</span><span class="shortcut-keys"><kbd>m</kbd></span></div>
+            <div class="shortcut-row"><span>Select article</span><span class="shortcut-keys"><kbd>x</kbd></span></div>
+            <div class="shortcut-row"><span>AI analyse</span><span class="shortcut-keys"><kbd>a</kbd></span></div>
+            <div class="shortcut-row"><span>Refresh all feeds</span><span class="shortcut-keys"><kbd>r</kbd></span></div>
+          </section>
+          <section class="shortcut-group">
+            <h4>Command palette</h4>
+            <div class="shortcut-row"><span>Open / toggle palette</span><span class="shortcut-keys"><kbd>Ctrl</kbd><span class="shortcut-sep">/</span><kbd>&#8984;</kbd><kbd>K</kbd></span></div>
+            <div class="shortcut-row"><span>Move through results</span><span class="shortcut-keys"><kbd>&uarr;</kbd><kbd>&darr;</kbd></span></div>
+            <div class="shortcut-row"><span>Run selected item</span><span class="shortcut-keys"><kbd>Enter</kbd></span></div>
+            <div class="shortcut-row"><span>Close palette</span><span class="shortcut-keys"><kbd>Esc</kbd></span></div>
+          </section>
+          <section class="shortcut-group">
+            <h4>Help</h4>
+            <div class="shortcut-row"><span>Show keyboard shortcuts</span><span class="shortcut-keys"><kbd>Ctrl</kbd><span class="shortcut-sep">/</span><kbd>&#8984;</kbd><kbd>/</kbd></span></div>
+            <div class="shortcut-row"><span>Search commands and articles</span><span class="shortcut-keys"><kbd>Ctrl</kbd><span class="shortcut-sep">/</span><kbd>&#8984;</kbd><kbd>K</kbd></span></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="paletteModal" class="modal palette-modal hidden" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="modal-card palette-card">
+      <div class="palette-search">
+        <svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg>
+        <input id="paletteInput" type="text" placeholder="Jump to a view, feed, article, action or setting…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list">
+        <kbd class="palette-esc">Esc</kbd>
+      </div>
+      <div id="paletteList" class="palette-list" role="listbox" aria-label="Commands and results"></div>
+      <div class="palette-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+        <span><kbd>Enter</kbd> open</span>
+        <span><kbd>Ctrl</kbd>+<kbd>K</kbd> toggle</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PWA share target: save a shared page, add its feed or send it to AI analysis -->
+  <div id="shareModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="modal-card narrow">
+      <div class="modal-head"><h3 id="shareTitle">Share to Sarecurity</h3><button class="icon-btn close" aria-label="Close"><svg class="ico"><use href="#i-close"></use></svg></button></div>
+      <div class="modal-body" id="shareBody"></div>
+    </div>
+  </div>
+
+  <div id="ctxMenu" class="popover ctx hidden"></div>
+  <!-- December prompt to opt in to the Christmas theme -->
+  <div id="xmasPrompt" class="xmas-prompt hidden" role="dialog" aria-labelledby="xmasPromptTitle">
+    <div class="xm-ico" aria-hidden="true">🎄</div>
+    <div class="xm-body">
+      <b id="xmasPromptTitle">Christmas is here!</b>
+      <p>Would you like to switch to the festive Christmas theme for December?</p>
+      <div class="xm-actions">
+        <button type="button" class="btn small" id="xmasDismiss">Not now</button>
+        <button type="button" class="btn small primary" id="xmasUse">Use Christmas theme</button>
+      </div>
+    </div>
+  </div>
+  <!-- Optional quick-action floating button (shown on narrow screens) -->
+  <button id="quickAddFab" class="fab hidden" type="button" title="Search content" aria-label="Search content">
+    <svg class="ico" aria-hidden="true"><use href="#i-search"></use></svg>
+  </button>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="nano.js?v=20261223f"></script>
+  <script src="app.js?v=20261223ce"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sarecurity</string>
+    <string name="launch_url">https://feed.sarecurity.uk/</string>
+    <!-- Share target handed to the browser so Android share-sheet links open /share in the TWA. -->
+    <string name="share_target" translatable="false">{\"action\":\"https://feed.sarecurity.uk/share\",\"method\":\"GET\",\"enctype\":\"application/x-www-form-urlencoded\",\"params\":{\"title\":\"title\",\"text\":\"text\"}}</string>
+    <string name="playback_channel_name">News playback</string>
+    <string name="car_reply">Reply</string>
+    <string name="car_mark_read">Mark read</string>
+    <string name="pair_title">Connect Android Auto</string>
+    <string name="pair_help">In Sarecurity on your phone, open Settings → General → Android Auto and tap Connect Android Auto. Then enter the 8-character pairing code here (or open the link on that screen to fill it in automatically).</string>
+    <string name="pair_code_hint">Pairing code (e.g. ABCD-EFGH)</string>
+    <string name="pair_connect">Connect</string>
+    <string name="pair_working">Pairing…</string>
+    <string name="pair_enter_code">Enter the pairing code shown in Settings.</string>
+    <string name="pair_failed">Pairing failed</string>
+    <string name="pair_success">Android Auto connected to %1$s. Open Android Auto and choose Sarecurity from the media apps.</string>
+    <string name="pair_shortcut_short">Connect Android Auto</string>
+    <string name="pair_shortcut_long">Connect Android Auto</string>
+</resources>

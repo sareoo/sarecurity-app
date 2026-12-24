@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="icon_title">App icon</string>
+    <string name="icon_help">Choose the app icon shown on your home screen and app drawer: the book in 22 theme colours, the Catalonian newspaper with the Sagrada Família inside or the England St George cross newspaper.</string>
+    <string name="icon_note">It can take a few seconds for the new icon to appear. If your home screen doesn\'t update, restart your phone\'s launcher.</string>
+    <string name="icon_done">Done</string>
+    <string name="icon_changed">App icon changed to %1$s</string>
+    <string name="icon_shortcut_short">Change app icon</string>
+    <string name="icon_shortcut_long">Change app icon</string>
+    <string name="icon_name_classic">Classic</string>
+    <string name="icon_name_light">Light</string>
+    <string name="icon_name_dark">Dark</string>
+    <string name="icon_name_brown">Brown</string>
+    <string name="icon_name_midnight">Midnight Blue</string>
+    <string name="icon_name_forest">Forest Green</string>
+    <string name="icon_name_ocean">Ocean Teal</string>
+    <string name="icon_name_purple">Purple</string>
+    <string name="icon_name_rose">Rose</string>
+    <string name="icon_name_sepia">Sepia</string>
+    <string name="icon_name_terminal">Terminal Green</string>
+    <string name="icon_name_crimson">Crimson</string>
+    <string name="icon_name_nord">Nord</string>
+    <string name="icon_name_sage">Sage</string>
+    <string name="icon_name_lavender">Lavender</string>
+    <string name="icon_name_sky">Sky</string>
+    <string name="icon_name_solar">Solar</string>
+    <string name="icon_name_catalonian">Catalonian</string>
+    <string name="icon_name_falcon">Falcon</string>
+    <string name="icon_name_newblack">New Black</string>
+    <string name="icon_name_amoled">AMOLED</string>
+    <string name="icon_name_christmas">Christmas</string>
+    <string name="icon_name_birthday">Birthday</string>
+    <string name="icon_name_buzz">Buzz</string>
+    <string name="icon_name_england">England</string>
+</resources>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#15171c">
+  <link rel="icon" id="favicon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 7.5A2.5 2.5 0 0 1 6.5 5h16A2.5 2.5 0 0 1 25 7.5V24a3 3 0 0 0 3 3H7.5A3.5 3.5 0 0 1 4 23.5z' fill='%234f8cff'/><path d='M25 11h2.5A1.5 1.5 0 0 1 29 12.5V24a2 2 0 0 1-4 0z' fill='%232f6fe0'/><rect x='7.5' y='8.5' width='14' height='3' rx='1' fill='%23fff'/><rect x='7.5' y='14' width='6.5' height='6' rx='1' fill='%23fff'/><rect x='16' y='14' width='5.5' height='1.7' rx='.85' fill='%23fff'/><rect x='16' y='17.2' width='5.5' height='1.7' rx='.85' fill='%23fff'/><rect x='7.5' y='22.3' width='14' height='1.7' rx='.85' fill='%23fff'/></svg>">
+  <link rel="preload" href="/fonts/lexend-latin.woff2?v=20261223a" as="font" type="font/woff2" crossorigin>
+  <script src="auth-early.js?v=20261221a" data-page="login" defer></script>
+  <!-- base styles (inlined for first paint) -->
+  <style>
+    body { overflow: auto; display: flex; min-height: 100vh; align-items: center; justify-content: center; padding: 24px 16px; }
+    .login-card { width: 100%; max-width: 400px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); padding: 28px 26px 24px; }
+    .login-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; margin-bottom: 18px; color: var(--accent); }
+    .login-brand span { color: var(--text); }
+    .login-brand img { height: 32px; max-width: 160px; object-fit: contain; }
+    .login-card h1 { font-size: 17px; margin: 0 0 6px; }
+    .login-card p { color: var(--muted); font-size: 13.5px; line-height: 1.5; margin: 6px 0 14px; }
+    .login-card label { margin: 12px 0; }
+    .login-card .btn { width: 100%; justify-content: center; padding: 9px 12px; font-size: 14px; }
+    .login-card .btn + .btn { margin-top: 8px; }
+    .code-input { font-size: 26px !important; letter-spacing: 10px; text-align: center; font-family: Consolas, monospace !important; }
+    .msg { font-size: 13px; padding: 8px 10px; border-radius: 7px; margin: 10px 0 0; }
+    .msg.err { color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent); }
+    .msg.ok { color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, transparent); }
+    .linkish { background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; font-size: 13px; text-decoration: underline; }
+    .step { display: none; } .step.on { display: block; }
+    .foot { margin-top: 18px; font-size: 12px; color: var(--muted); text-align: center; }
+    .method-tabs { margin-bottom: 14px; }
+    .method-tabs button { padding: 7px 10px; font-size: 13px; }
+    .small-note { font-size: 12px !important; margin-top: 12px !important; }
+    @media (max-width: 520px) {
+      body { padding: 18px 14px; }
+      .login-card { padding: 26px 20px 22px; border-radius: 16px; }
+      .login-brand { font-size: 23px; gap: 11px; margin-bottom: 20px; }
+      .login-brand img { height: 38px; max-width: 190px; }
+      .login-brand svg { width: 34px; height: 34px; }
+      .login-card h1 { font-size: 20px; }
+      .login-card p { font-size: 15px; }
+      .login-card label { margin: 14px 0; }
+      .login-card .btn { min-height: 46px; padding: 12px 14px; font-size: 16px; }
+      .login-card .btn + .btn { margin-top: 10px; }
+      .method-tabs button { padding: 10px 8px; font-size: 14.5px; }
+      .code-input { font-size: 30px !important; letter-spacing: 12px; }
+      .msg { font-size: 14.5px; padding: 10px 12px; border-radius: 9px; margin-top: 12px; }
+      .linkish { font-size: 14.5px; }
+      .foot { font-size: 13px; margin-top: 20px; }
+      .small-note { font-size: 13.5px !important; margin-top: 14px !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="16" r="3.5"/><path d="M10.5 13.5L20 4M16 8l3 3M18.5 5.5l2 2"/></symbol>
+  </svg>
+  <main class="login-card">
+    <div class="login-brand">
+      <img id="logo" alt="" class="hidden">
+      <svg id="logoDefault" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h16A2.5 2.5 0 0 1 25 7.5V24a3 3 0 0 0 3 3H7.5A3.5 3.5 0 0 1 4 23.5z" fill="currentColor"/><path d="M25 11h2.5A1.5 1.5 0 0 1 29 12.5V24a2 2 0 0 1-4 0z" fill="currentColor" opacity=".55"/><rect x="7.5" y="8.5" width="14" height="3" rx="1" fill="var(--accent-text)"/><rect x="7.5" y="14" width="6.5" height="6" rx="1" fill="var(--accent-text)" opacity=".9"/><rect x="16" y="14" width="5.5" height="1.7" rx=".85" fill="var(--accent-text)" opacity=".9"/><rect x="16" y="17.2" width="5.5" height="1.7" rx=".85" fill="var(--accent-text)" opacity=".9"/><rect x="7.5" y="22.3" width="14" height="1.7" rx=".85" fill="var(--accent-text)" opacity=".9"/></svg>
+      <span id="appName">Sarecurity</span>
+    </div>
+
+    <div class="seg full method-tabs" id="methodTabs" role="group" aria-label="Sign-in method">
+      <button type="button" data-method="password" class="on" aria-pressed="true" aria-controls="stepPassword">Password</button>
+      <button type="button" data-method="email" aria-pressed="false" aria-controls="stepEmail">Email link</button>
+      <button type="button" data-method="passkey" aria-pressed="false" aria-controls="stepPasskey">Passkey</button>
+    </div>
+
+    <form class="step on" id="stepPassword">
+      <h1>Sign in</h1>
+      <label>Username or email<input name="identifier" id="identifier" required autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+      <label>Password<input name="password" id="password" type="password" required autocomplete="current-password"></label>
+      <button class="btn primary" type="submit">Sign in</button>
+      <div class="msg err hidden" id="pwErr" role="alert"></div>
+      <p class="small-note">Forgotten your password? <span id="forgotHint">Ask your team admin to reset it.</span></p>
+    </form>
+
+    <form class="step" id="stepMfa">
+      <h1>Two-factor check</h1>
+      <p id="mfaIntro">Confirm it's you with your second factor.</p>
+      <div id="mfaTotp">
+        <label>Code from your authenticator app<input id="mfaCode" class="code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="7"></label>
+        <button class="btn primary" type="submit">Verify</button>
+      </div>
+      <button class="btn" type="button" id="mfaPasskeyBtn"><svg class="ico"><use href="#i-key"></use></svg> Use a passkey</button>
+      <div id="mfaRecovery" class="hidden">
+        <label>Recovery code<input id="mfaRecoveryCode" autocomplete="off" placeholder="xxxx-xxxx" spellcheck="false"></label>
+        <button class="btn" type="button" id="mfaRecoveryBtn">Use recovery code</button>
+      </div>
+      <div class="msg err hidden" id="mfaErr" role="alert"></div>
+      <p style="margin-top:14px"><button type="button" class="linkish" id="showRecovery">Lost your device? Use a recovery code</button> · <button type="button" class="linkish" id="mfaRestart">Start again</button></p>
+    </form>
+
+    <div class="step" id="stepPasskey">
+      <h1>Sign in with a passkey</h1>
+      <p>Use the passkey saved on this device or in your password manager. No password or code needed.</p>
+      <button class="btn primary" type="button" id="pkSignInBtn"><svg class="ico"><use href="#i-key"></use></svg> Continue with a passkey</button>
+      <div class="msg err hidden" id="pkErr" role="alert"></div>
+    </div>
+
+    <form class="step" id="stepEmail">
+      <h1>Sign in</h1>
+      <p>Enter your email address. We'll send you a sign-in link and a 6-digit code.</p>
+      <label>Email address<input type="email" name="email" id="email" required autocomplete="email" autofocus></label>
+      <button class="btn primary" type="submit">Email me a sign-in link</button>
+      <div class="msg err hidden" id="emailErr" role="alert"></div>
+    </form>
+
+    <form class="step" id="stepCode">
+      <h1>Check your email</h1>
+      <p id="sentTo"></p>
+      <label>6-digit code<input name="code" id="code" class="code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></label>
+      <button class="btn primary" type="submit">Sign in</button>
+      <div class="msg err hidden" id="codeErr" role="alert"></div>
+      <p style="margin-top:14px">Nothing arrived? Check spam, or <button type="button" class="linkish" id="resend">send a new link</button>. <button type="button" class="linkish" id="changeEmail">Use a different email</button></p>
+    </form>
+
+    <div class="step" id="stepToken">
+      <h1>Continue signing in</h1>
+      <p id="tokenFor"></p>
+      <button class="btn primary" id="continueBtn" type="button">Continue</button>
+      <div class="msg err hidden" id="tokenErr" role="alert"></div>
+      <p style="margin-top:14px"><button type="button" class="linkish" id="backToEmail">Send a new link instead</button></p>
+    </div>
+
+    <div class="foot" id="foot">Made with love - Danny 💙</div>
+  </main>
+  <script src="webauthn.js?v=20261223a" defer></script>
+  <script src="login.js?v=20261221b" defer></script>
+</body>
+</html>
