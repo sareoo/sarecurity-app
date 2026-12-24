@@ -1,6 +1,29 @@
-# Sarecurity
+<p align="center">
+  <img src="public/icons/icon-classic-512.png" alt="Sarecurity logo" width="128" height="128">
+</p>
 
-A self-hosted cyber security news reader in the style of Feedly or Inoreader, with built-in AI analysis from the provider of your choice: OpenAI, Anthropic, Gemini, Azure, local models and more.
+<h1 align="center">Sarecurity</h1>
+
+<p align="center">A self-hosted cyber security news reader for teams, in the style of Feedly or Inoreader, with built-in AI analysis from the provider of your choice: OpenAI, Anthropic, Gemini, Azure, local models and more.</p>
+
+<p align="center">
+  <a href="#install">Install</a> | <a href="#docker">Docker</a> | <a href="#sharing-with-your-team">Team setup</a> | <a href="#security">Security</a> | <a href="#android-app">Android app</a>
+</p>
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/desktop-dark.png" alt="Article list and reader in the dark theme"></td>
+    <td width="50%"><img src="docs/screenshots/desktop-cards-light.png" alt="Article cards in the light theme"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/dashboard-dark.png" alt="Dashboard with activity charts and source statistics"></td>
+    <td width="50%" align="center"><img src="docs/screenshots/mobile-dark.png" alt="Mobile article list layout" width="260"></td>
+  </tr>
+</table>
+
+Screenshots show a demo workspace with sample headlines and placeholder thumbnails.
 
 ## Features
 
