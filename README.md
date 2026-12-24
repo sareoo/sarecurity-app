@@ -23,7 +23,6 @@
   </tr>
 </table>
 
-Screenshots show a demo workspace with sample headlines and placeholder thumbnails.
 
 ## Features
 
@@ -37,7 +36,7 @@ Screenshots show a demo workspace with sample headlines and placeholder thumbnai
 - **Monitor page** for sites without RSS. It creates an article whenever the page's text changes, showing the lines added and removed, optionally limited to lines containing a word.
 - **Web feed builder**: for sites without RSS where you want a normal list of articles. Load a page in the preview, click the element that repeats for each item (an article card, list row or headline) - repeating siblings are selected automatically - and see a live preview of the feed with each item's title, link, summary, image and date before creating it. You can also switch to **Area changes** to watch just one selected part of a page and get an article whenever its text changes. Open it from the **Web feed builder** tab in Add, the link under the RSS / Website tab, the blank-workspace shortcuts, or the quick-add button. Selectors are stored with the feed and re-checked on every refresh.
 - **Save page**: keeps a clean, readable copy of any web page. A bookmarklet is included.
-- **Share to Sarecurity**: once installed as an app (or added to the Home Screen), Sarecurity appears in the Android/iOS/Chrome share sheet. Share a link to open the **Share to Sarecurity** sheet and choose **Save page**, **Add feed**, **Analyze with AI** (saves the page and runs AI analysis on it) or **Open link**. The web manifest declares a `share_target` (`GET /share?url=&title=&text=`); signed-out visitors sign in first and return to the shared link. The Android APK has supported the same share sheet since version 1.4.0.
+- **Share to Sarecurity**: once installed as an app (or added to the Home Screen), Sarecurity appears in the Android/iOS/Chrome share sheet. Share a link to open the **Share to Sarecurity** sheet and choose **Save page**, **Add feed**, **Analyze with AI** (saves the page and runs AI analysis on it) or **Open link**. The web manifest declares a `share_target` (`GET /share?url=&title=&text=`); signed-out visitors sign in first and return to the shared link.
 - Bulk add RSS feed URLs: paste a list or upload TXT/CSV/OPML, then optionally file the new feeds (and any already-subscribed feeds in the list) into an existing folder or a new folder. OPML import and export.
 - New members start with a **blank workspace** and a guided first-run **tutorial** (reopen it anytime from the profile menu or Settings → General). Add sources from the blank-state shortcuts, the built-in cyber source catalogue, or bulk URL import.
 
@@ -260,7 +259,7 @@ Everyone can add a second factor in **Account security**:
 - **Passkey:** Windows Hello, Touch ID / Face ID, a phone, or a security key. Passkeys need the app to be opened over HTTPS by its name (not an IP address); `http://localhost` also works. Behind a reverse proxy that terminates HTTPS, set `TRUST_PROXY=true` (installers: `-TrustProxy` / `--trust-proxy`) and have the proxy send `X-Forwarded-Proto`, or set **App address used in emails** to the `https://` address.
 - **Recovery codes:** 10 one-time codes are issued with the first factor, for a lost device.
 
-It's optional, but pushed hard:
+It's optional, but recommended:
 
 - After every password sign-in without a second factor, people land on a **"Strongly recommended: protect your account"** page. They can only skip it for now.
 - The profile button shows a warning ring until it's done.
